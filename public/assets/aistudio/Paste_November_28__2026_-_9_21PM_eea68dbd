@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Content Bank</title>
+<style>
+:root{--bg:#fdf8fa;--panel:#f9eef3;--card:#fff;--ink:#4a3a45;--soft:#8a6b7e;--accent:#a0668a;--chip:#fff;--chip-on:#e4c3d8;--line:#e6d6df;--input:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1519;--panel:#2a2026;--card:#352a31;--ink:#f3e6ee;--soft:#c9a9bd;--accent:#e2a9cb;--chip:#352a31;--chip-on:#6b4560;--line:#4a3a44;--input:#241b20;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1519;--panel:#2a2026;--card:#352a31;--ink:#f3e6ee;--soft:#c9a9bd;--accent:#e2a9cb;--chip:#352a31;--chip-on:#6b4560;--line:#4a3a44;--input:#241b20;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;justify-content:center;padding:16px 12px 40px}
+.wrap{width:100%;max-width:480px;background:var(--panel);border-radius:28px;padding:20px 16px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:26px;letter-spacing:-.3px}
+.addbtn{background:var(--accent);color:var(--bg);border:0;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.search{width:100%;margin:14px 0 12px;padding:13px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--input);color:var(--ink);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:0;background:var(--chip);color:var(--ink);padding:9px 15px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--chip-on)}
+.sub{display:flex;justify-content:space-between;align-items:center;margin:12px 2px;color:var(--soft);font-size:15px;font-weight:600}
+.seg{display:flex;gap:6px}
+.seg button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--chip-on);color:var(--ink);border-color:transparent}
+.form{background:var(--card);border-radius:20px;padding:14px;margin:6px 0 14px;display:none;flex-direction:column;gap:10px}
+.form.open{display:flex}
+.form textarea,.form select,.form input{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--input);color:var(--ink);font:inherit;font-size:16px}
+.form textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:8px;justify-content:flex-end}
+.btn{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--bg);border-color:transparent}
+.card{background:var(--card);border-radius:20px;padding:16px 16px 14px;margin-bottom:12px}
+.card.used .qt{opacity:.55}
+.meta{display:flex;justify-content:space-between;font-size:15px}
+.cat{color:var(--accent);font-weight:600}
+.st{color:var(--soft);font-weight:600;background:none;border:0;cursor:pointer;font-size:15px;padding:0}
+.qt{font-size:21px;font-weight:700;line-height:1.35;margin:12px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.act{display:flex;align-items:center;gap:6px}
+.ib{background:none;border:0;color:var(--soft);cursor:pointer;padding:6px;display:flex;border-radius:50%}
+.ib.on{color:var(--accent)}
+.ib svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.fav.on svg{fill:currentColor}
+.sp{flex:1}
+.copy{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.empty,.note{text-align:center;color:var(--soft);padding:22px 10px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Content Bank</h1><button class="addbtn" id="addBtn">+ Add quote</button></div>
+  <div class="form" id="form">
+    <textarea id="newText" placeholder="Type your quote or reel line…"></textarea>
+    <select id="newCat"></select>
+    <input id="newCatName" placeholder="New category name" style="display:none">
+    <div class="row"><button class="btn" id="cancel">Cancel</button><button class="btn pri" id="save">Save quote</button></div>
+  </div>
+  <input class="search" id="search" placeholder="Search your content…">
+  <div class="chips" id="chips"></div>
+  <div class="sub"><span id="count"></span>
+    <div class="seg" id="seg"><button data-s="all" class="on">All</button><button data-s="unused">Unused</button><button data-s="used">Used</button><button data-s="fav">Favourites</button></div>
+  </div>
+  <div id="list"></div>
+  <div class="note" id="note"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const DEFAULTS=["Accidental Maker","Sewing","Fabrics","Handmade","Period Care","My Journey"];
+const ICON={
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.700 4.500 7 4.500c2 0 3.400 1.100 5 3 1.600-1.900 3-3 5-3 3.300 0 5.200 3.100 4 6.300C19 15.600 12 20 12 20z"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16 9.500"/></svg>',
+ copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.500"/><path d="M5 15V6.500A2.500 2.500 0 0 1 7.500 4H15"/></svg>',
+ trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
+};
+let quotes=[],cat="All",term="",status="all",col=null,loaded=false,local=0;
+let seeding=false;
+const SEED_V="seed-nov2026";
+const SEED=[
+ {
+  "text": "Shorter pad, more absorbent. Longer pad, lighter flow. You choose each one separately.",
+  "cat": "Length & Absorbency",
+  "created": 1796000000000
+ },
+ {
+  "text": "Day 1 is not day 4. Day is not night. So why would one pad do it all?",
+  "cat": "Period Care",
+  "created": 1795999999000
+ },
+ {
+  "text": "We think we have freedom to choose. But can you choose what no one told you existed?",
+  "cat": "Choice & Awareness",
+  "created": 1795999998000
+ },
+ {
+  "text": "“Wait… reusable pads actually exist?” Students asked me this, again and again.",
+  "cat": "Choice & Awareness",
+  "created": 1795999997000
+ },
+ {
+  "text": "No minimum order. Start with just one pad and see how it feels.",
+  "cat": "Handmade",
+  "created": 1795999996000
+ },
+ {
+  "text": "Leak-free is a fit thing, not a luck thing.",
+  "cat": "Fit & Leaks",
+  "created": 1795999995000
+ },
+ {
+  "text": "Nobody should promise you a perfect first cycle. An early leak is usually a fit lesson, not a failure.",
+  "cat": "Fit & Leaks",
+  "created": 1795999994000
+ },
+ {
+  "text": "Beginner tip: measure the disposable pad you use now. That length is a good starting point.",
+  "cat": "Fit & Leaks",
+  "created": 1795999993000
+ },
+ {
+  "text": "Get the fit right. Choose your length, absorbency and shape. No minimum order.",
+  "cat": "Handmade",
+  "created": 1795999992000
+ },
+ {
+  "text": "Saying no to plastic is not just carrying cloth shopping bags. Disposable pads are part of the story too. There is no Planet B.",
+  "cat": "Planet & Waste",
+  "created": 1795999991000
+ },
+ {
+  "text": "Should I? Shouldn’t I? We choose our food, clothes and cosmetics with care. Shouldn’t the pad we wear every month get the same care?",
+  "cat": "Choice & Awareness",
+  "created": 1795999990000
+ },
+ {
+  "text": "Being a woman is being beautiful, radiating love, sharing happiness… Also taking care of your reproductive health.",
+  "cat": "Period Care",
+  "created": 1795999989000
+ },
+ {
+  "text": "Buying disposables means wasting money on trash. Wonder Pads Reusables last for years, so you save money every month. Now that’s something to smile about.",
+  "cat": "Cost & Savings",
+  "created": 1795999988000
+ },
+ {
+  "text": "Cloth pads have no chemical gels. Cotton or organic cotton sits against your skin. Try reusables for a more comfortable period.",
+  "cat": "Period Care",
+  "created": 1795999987000
+ },
+ {
+  "text": "Some of us react to disposable pads with irritation. Mine did. That is how Wonder Pads started.",
+  "cat": "My Journey",
+  "created": 1795999986000
+ },
+ {
+  "text": "You don’t have to deal with waste when you use cloth pads. They go in the wash, not in the bin.",
+  "cat": "Planet & Waste",
+  "created": 1795999985000
+ },
+ {
+  "text": "Products available at Wonder Pads Reusables\n\nEveryday use liners\nMenstrual pads (various absorbencies in sizes ranging from 7″–20″)\nPostpartum pads\nIncontinence pads\nInterlabial pads\nFace pads\nBreast pads\nPouches / pad wrappers",
+  "cat": "Handmade",
+  "created": 1795999984000
+ },
+ {
+  "text": "Does a longer pad absorb more?\n\nNot at Wonder Pads. On most pads, the longer it is, the more it absorbs. In my shop, length and absorbency are two separate choices.\n\nSo a shorter pad can be made to absorb more, and a longer pad can be made light or moderate. You decide each one.",
+  "cat": "Length & Absorbency",
+  "created": 1795999983000
+ },
+ {
+  "text": "Why so many pad shapes?\n\nBecause your period is not the same all week. Day and night are different, and so are day 1 and days 3 to 4.\n\nUsing one pad type through the whole period never made sense to me, so you can choose the shape that fits the moment.",
+  "cat": "Period Care",
+  "created": 1795999982000
+ },
+ {
+  "text": "Is there a minimum order?\n\nNo minimum order. You can start with just one pad and see how it feels.\n\nMessage me on WhatsApp and we will sort out the length, absorbency and fabric together.",
+  "cat": "Handmade",
+  "created": 1795999981000
+ },
+ {
+  "text": "How long can my pad be?\n\nFrom 6 to 20 inches. The length is about what fits your body and your day, not just how it looks.\n\nAnd because length and absorbency are separate, a long pad does not have to be a heavy one.",
+  "cat": "Length & Absorbency",
+  "created": 1795999980000
+ },
+ {
+  "text": "Is it normal for my first cloth pad to leak?\n\nIt can be. Most people need a few cycles to find the right length, absorbency and underwear.\n\nStart at home and keep disposables as a backup for the first cycle or two.",
+  "cat": "Fit & Leaks",
+  "created": 1795999979000
+ },
+ {
+  "text": "How often should I change a cloth pad?\n\nA common guide is every 4 to 6 hours. On heavy flow days, every 2 to 4 hours.\n\nChange sooner if the pad feels full. Changing too late is one of the usual reasons for a leak.",
+  "cat": "Period Care",
+  "created": 1795999978000
+ },
+ {
+  "text": "How many pads do I need to start?\n\nA starter stash is 10 to 12 pads.\n\nInside that, 3 to 4 heavy pads plus 1 to 2 overnight pads is a good mix.",
+  "cat": "Period Care",
+  "created": 1795999977000
+ },
+ {
+  "text": "How do I wash my cloth pads?\n\nCold rinse first, then wash with normal detergent. No fabric softener and no bleach. Dry them fully.\n\nNew pads: wash them once or twice before the first wear.",
+  "cat": "Care & Washing",
+  "created": 1795999976000
+ },
+ {
+  "text": "What are Moderate and Heavy pads made of?\n\nA super absorbent organic bamboo fleece core and a black softshell fleece waterproof backer.\n\nOn top, you choose a printed cotton or organic cotton topper.",
+  "cat": "Fabrics",
+  "created": 1795999975000
+ },
+ {
+  "text": "Why does my cloth pad leak?\n\n1. Too short or too light. Match the pad to your heaviest usual need, not your lightest day.\n2. Changed too late. Every 4 to 6 hours is a common guide.\n3. Your underwear. Snug, well-fitting cotton usually works best.",
+  "cat": "Fit & Leaks",
+  "created": 1795999974000
+ },
+ {
+  "text": "Before you blame the pad\n\n✓ Did I wash the pad once or twice before wearing it?\n✓ Is the length right for my heaviest usual day?\n✓ Is my underwear snug, and is the snap fastened firmly?",
+  "cat": "Fit & Leaks",
+  "created": 1795999973000
+ },
+ {
+  "text": "How much are the pads?\n\nLiner: $5.50\nLight: $8.00\nRegular / Moderate: $11.00\nHeavy (9 to 14 inches): $14.00\nExtra long heavy (15 to 20 inches): $1 per inch",
+  "cat": "Handmade",
+  "created": 1795999972000
+ },
+ {
+  "text": "Where do disposable pads end up?\n\n1. Landfill\n2. Burning\n3. Open dumps\n4. Clogged drains\nCloth pads skip all four. They go in the wash.",
+  "cat": "Planet & Waste",
+  "created": 1795999971000
+ },
+ {
+  "text": "What is a cloth pad?\n\nJust like a disposable pad, except you wash and reuse it. That saves money and creates less waste.\n\nMine are handmade in Singapore, with the length, absorbency and fabric you choose.",
+  "cat": "Period Care",
+  "created": 1795999970000
+ },
+ {
+  "text": "Is a cloth pad hygienic?\n\nYes, when it is washed well, dried well and stored properly.\n\nThe routine is simple: cold rinse, wash with normal detergent, no fabric softener, no bleach, then dry fully.",
+  "cat": "Care & Washing",
+  "created": 1795999969000
+ },
+ {
+  "text": "How long can I reuse a pad?\n\nFor years, with good care. That is why cloth pads save you money every month.\n\nWash them well, dry them fully, and they keep going.",
+  "cat": "Cost & Savings",
+  "created": 1795999968000
+ },
+ {
+  "text": "Which holds more, the long pad or the short one?\n\nTrick question. You can't tell from the length.\n\nLength is how far a pad reaches. Absorbency is how much it can hold.",
+  "cat": "Length & Absorbency",
+  "created": 1795999967000
+ },
+ {
+  "text": "Longer isn’t always safer. Length is reach. Absorbency is capacity. A good pad needs both to suit you.",
+  "cat": "Length & Absorbency",
+  "created": 1795999966000
+ },
+ {
+  "text": "Where does your pad leak?\n\n1. Front or back? Try more length.\n2. Through the middle? Try more absorbency.\n3. Out the sides? Look at shape and fit.\nA rule of thumb, not a diagnosis.",
+  "cat": "Length & Absorbency",
+  "created": 1795999965000
+ },
+ {
+  "text": "One size fits all never fit anyone’s period. So I make yours around you.",
+  "cat": "Period Care",
+  "created": 1795999964000
+ },
+ {
+  "text": "Do you and your best friend have the exact same period?\n\nSame flow, same cramps, same everything? Didn’t think so.\n\nSo why are we all using the same pad?",
+  "cat": "Period Care",
+  "created": 1795999963000
+ },
+ {
+  "text": "The pad that saved your friend might not be the one for you. And that is completely fine.",
+  "cat": "Period Care",
+  "created": 1795999962000
+ },
+ {
+  "text": "How does a custom pad get made?\n\n1. Message me about your flow and your day.\n2. Choose length, shape and absorbency.\n3. Pick a topper: printed cotton or organic solid cotton.\n4. I make it by hand and send it to you.",
+  "cat": "Handmade",
+  "created": 1795999961000
+ },
+ {
+  "text": "Every pad is chosen, cut, layered, stitched and checked. One at a time, by me.",
+  "cat": "Handmade",
+  "created": 1795999960000
+ },
+ {
+  "text": "Handmade takes time, not just a few minutes. Thank you for waiting for a pad made to fit you.",
+  "cat": "Handmade",
+  "created": 1795999959000
+ },
+ {
+  "text": "“It is so pretty. I can’t use it!”\n\nI hear this a lot, and I understand.\n\nBut something useful can also bring a little joy. The print is part of what makes your pad feel like yours.",
+  "cat": "Fabrics",
+  "created": 1795999958000
+ },
+ {
+  "text": "My fabric stash has officially taken over the sewing room. Every time I say I have enough, a print I can’t live without turns up.",
+  "cat": "Fabrics",
+  "created": 1795999957000
+ },
+ {
+  "text": "What is a topper?\n\nIt’s the layer against your skin. Choose printed cotton, or ask about organic solid cotton options.\n\nEvery topper fabric gets a water-only wash before I sew it.",
+  "cat": "Fabrics",
+  "created": 1795999956000
+ },
+ {
+  "text": "A choice is only a choice when you know what’s on the table.",
+  "cat": "Choice & Awareness",
+  "created": 1795999955000
+ },
+ {
+  "text": "Who decided what “normal” period care looks like? Normal is just whatever we got used to.",
+  "cat": "Choice & Awareness",
+  "created": 1795999954000
+ },
+ {
+  "text": "If you can choose your outfit, why not your pad? Fabric, size and wing style. All yours to pick.",
+  "cat": "Choice & Awareness",
+  "created": 1795999953000
+ },
+ {
+  "text": "You don’t have to throw out every disposable pad tomorrow. Start with one cloth pad on a day you’re at home.",
+  "cat": "Switching to Cloth",
+  "created": 1795999952000
+ },
+ {
+  "text": "Sustainable doesn’t mean perfect. Cloth some days, disposable on others. A choice you can keep making is what counts.",
+  "cat": "Switching to Cloth",
+  "created": 1795999951000
+ },
+ {
+  "text": "What would your first step be?\n\nSome people use cloth only at home. Some only overnight. Some, a mix of everything.\n\nAll of it counts. Tell me yours in the comments.",
+  "cat": "Switching to Cloth",
+  "created": 1795999950000
+ },
+ {
+  "text": "A bin full of used pads, or a bin full of money?",
+  "cat": "Cost & Savings",
+  "created": 1795999949000
+ },
+ {
+  "text": "Aren’t cloth pads expensive?\n\nThe first purchase costs more than a pack of disposables. I get that it can feel like a lot at once.\n\nDisposables are a cost you pay again and again. Start with one or two, and see.",
+  "cat": "Cost & Savings",
+  "created": 1795999948000
+ },
+ {
+  "text": "A pack of disposables every month adds up, and never stops. Do your own sums.",
+  "cat": "Cost & Savings",
+  "created": 1795999947000
+ },
+ {
+  "text": "Your period at 25 isn’t your period at 45. Your pads can change too.",
+  "cat": "Period Care",
+  "created": 1795999946000
+ },
+ {
+  "text": "Same pads. Same week. Completely different periods.",
+  "cat": "Period Care",
+  "created": 1795999945000
+ },
+ {
+  "text": "Has your flow changed over the years?\n\nNeeds shift through different seasons of life.\n\nA flexible set of liners and pads can follow you through them. Tell me what has changed and we will work it out.",
+  "cat": "Period Care",
+  "created": 1795999944000
+ },
+ {
+  "text": "One little liner, so many different days. Spotting, very light days, backup for a cup.",
+  "cat": "Period Care",
+  "created": 1795999943000
+ },
+ {
+  "text": "What can one liner do?\n\n• Everyday discharge\n• Spotting\n• Very light days\n• Backup for a cup\nAnd it washes in a moment.",
+  "cat": "Period Care",
+  "created": 1795999942000
+ },
+ {
+  "text": "The easiest first step into reusables might not be a pad at all. Try a liner.",
+  "cat": "Period Care",
+  "created": 1795999941000
+ },
+ {
+  "text": "It’s midnight, the machine is still humming, and your order is almost done.",
+  "cat": "My Journey",
+  "created": 1795999940000
+ },
+ {
+  "text": "When you reorder, a small maker does a little happy dance. Thank you for coming back.",
+  "cat": "My Journey",
+  "created": 1795999939000
+ },
+ {
+  "text": "Each parcel leaves with a small piece of me inside it.",
+  "cat": "My Journey",
+  "created": 1795999938000
+ },
+ {
+  "text": "Quiz 1: Which holds more, a long pad or a short one?\n\nA) The long pad, always\nB) The short pad, always\nC) You can’t tell from length alone\n\nAnswer: C. Length is how far a pad reaches. Absorbency is how much it can hold. A long pad with light absorbency can still soak through.",
+  "cat": "Quiz",
+  "created": 1795999937000
+ },
+ {
+  "text": "Quiz 2: Your pad leaks out the front or back. What do you look at first?\n\nA) Absorbency\nB) Length\nC) The detergent\n\nAnswer: B. Front or back usually points to length, because the pad isn’t reaching far enough. A rule of thumb, not a diagnosis.",
+  "cat": "Quiz",
+  "created": 1795999936000
+ },
+ {
+  "text": "Quiz 3: Which one should you skip when washing cloth pads?\n\nA) A cold rinse first\nB) Fabric softener\nC) Normal detergent\n\nAnswer: B. No fabric softener and no bleach. Cold rinse, wash with normal detergent, then dry fully.",
+  "cat": "Quiz",
+  "created": 1795999935000
+ },
+ {
+  "text": "Quiz 4: True or false: you have to switch every pad at once.\n\nA) True\nB) False\n\nAnswer: B. False. Start with one cloth pad on a day you’re at home, and build up slowly. All of it counts.",
+  "cat": "Quiz",
+  "created": 1795999934000
+ },
+ {
+  "text": "Quiz 5: What is the minimum order at Wonder Pads?\n\nA) A full set\nB) Five pads\nC) There isn’t one\n\nAnswer: C. No minimum order. Start with just one pad and see how it feels. Message me on WhatsApp.",
+  "cat": "Quiz",
+  "created": 1795999933000
+ }
+];
+function seedLocal(){return SEED.map((s,i)=>({id:"s"+i,...s,used:false,fav:false}))}
+async function seedBank(){try{for(const s of SEED){await col.add({...s,used:false,fav:false})}await col.add({seedMarker:SEED_V,created:0});toast("Added "+SEED.length+" quotes")}catch(e){toast("Could not add the starter quotes")}}
+const $=id=>document.getElementById(id);
+function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("show"),1600)}
+function cats(){const s=[...DEFAULTS];quotes.forEach(q=>{if(q.cat&&!s.includes(q.cat))s.push(q.cat)});return s}
+function icon(cls,svg,title,fn,on){const b=h("button","ib "+cls+(on?" on":""));b.innerHTML=svg;b.title=title;b.setAttribute("aria-label",title);b.onclick=fn;return b}
+async function write(fn,local_){try{if(col)await fn();else local_()}catch(e){toast("Could not save, please try again")}}
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}toast("Copied")}
+function render(){
+  const cs=["All",...cats()];
+  const chips=$("chips");chips.replaceChildren();
+  cs.forEach(c=>{const b=h("button","chip"+(c===cat?" on":""),c);b.onclick=()=>{cat=c;render()};chips.appendChild(b)});
+  const sel=$("newCat"),keep=sel.value;sel.replaceChildren();
+  cats().forEach(c=>{const o=h("option",null,c);o.value=c;sel.appendChild(o)});
+  const n=h("option",null,"+ New category…");n.value="__new";sel.appendChild(n);
+  if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
+  const t=term.toLowerCase();
+  const list=quotes.filter(q=>(cat==="All"||q.cat===cat)&&(!t||(q.text||"").toLowerCase().includes(t)||(q.cat||"").toLowerCase().includes(t))&&(status==="all"||(status==="used"&&q.used)||(status==="unused"&&!q.used)||(status==="fav"&&q.fav)));
+  $("count").textContent=list.length+(list.length===1?" quote":" quotes");
+  const L=$("list");L.replaceChildren();
+  if(!list.length)L.appendChild(h("div","empty",loaded?(quotes.length?"No quotes match. Try another filter.":"No quotes yet. Tap + Add quote to start your bank."):"Loading your quotes…"));
+  list.forEach(q=>{
+    const c=h("div","card"+(q.used?" used":""));
+    const m=h("div","meta");m.appendChild(h("span","cat",q.cat||"Uncategorised"));
+    const st=h("button","st",q.used?"Used":"Unused");st.onclick=()=>toggle(q,"used");m.appendChild(st);
+    c.appendChild(m);c.appendChild(h("div","qt",q.text));
+    const a=h("div","act");
+    a.appendChild(icon("fav",ICON.heart,"Favourite",()=>toggle(q,"fav"),q.fav));
+    a.appendChild(icon("",ICON.check,"Mark as used",()=>toggle(q,"used"),q.used));
+    let armed=false;
+    const del=icon("",ICON.trash,"Delete",()=>{if(!armed){armed=true;del.classList.add("on");toast("Tap the bin again to delete");setTimeout(()=>{armed=false;del.classList.remove("on")},3000)}else remove(q)});
+    a.appendChild(del);a.appendChild(h("span","sp"));
+    const cp=h("button","copy");cp.innerHTML=ICON.copy+"<span>Copy</span>";cp.onclick=()=>copyText(q.text);
+    a.appendChild(cp);c.appendChild(a);L.appendChild(c);
+  });
+}
+function toggle(q,k){write(()=>col.doc(q.id).update({[k]:!q[k]}),()=>{q[k]=!q[k];render()})}
+function remove(q){write(()=>col.doc(q.id).delete(),()=>{quotes=quotes.filter(x=>x!==q);render()})}
+$("addBtn").onclick=()=>{$("form").classList.toggle("open");$("newText").focus()};
+$("cancel").onclick=()=>$("form").classList.remove("open");
+$("newCat").onchange=e=>{$("newCatName").style.display=e.target.value==="__new"?"block":"none"};
+$("save").onclick=()=>{
+  const text=$("newText").value.trim();if(!text)return toast("Type a quote first");
+  let c=$("newCat").value;if(c==="__new")c=$("newCatName").value.trim();if(!c)return toast("Add a category name");
+  const d={text,cat:c,used:false,fav:false,created:Date.now()};
+  write(()=>col.add(d),()=>{quotes.unshift({id:"l"+(local++),...d});render()});
+  $("newText").value="";$("newCatName").value="";$("newCatName").style.display="none";$("form").classList.remove("open");toast("Saved");
+};
+$("search").oninput=e=>{term=e.target.value;render()};
+$("seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;status=b.dataset.s;[...$("seg").children].forEach(x=>x.classList.toggle("on",x===b));render()};
+render();
+(async()=>{
+  let timer=setTimeout(()=>{$("note").textContent="Still trying to reach your saved quotes. They may be out of date."},10000);
+  try{
+    const db=await claude.use("db");
+    if(!db){clearTimeout(timer);loaded=true;quotes=seedLocal();$("note").textContent="Saving is unavailable here, so quotes will only last until you close this page.";render();return}
+    
+    col=db.collection("quotes");
+    col.onSnapshot(s=>{clearTimeout(timer);loaded=true;$("note").textContent="";const all=s.docs.map(d=>({id:d.id,...d.data()}));if(!all.some(q=>q.seedMarker===SEED_V)&&!seeding){seeding=true;seedBank()}quotes=all.filter(q=>!q.seedMarker).sort((a,b)=>(b.created||0)-(a.created||0));render()},
+      ()=>{clearTimeout(timer);loaded=true;$("note").textContent="Could not load your saved quotes right now.";render()});
+  }catch(e){clearTimeout(timer);loaded=true;if(!quotes.length)quotes=seedLocal();$("note").textContent="Saving is unavailable here, so quotes will only last until you close this page.";render()}
+})();
+</script>
+</body>
+</html>

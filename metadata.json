@@ -1,0 +1,7 @@
+{
+  "name": "Remix CarouselCraft - Text to IG Carousel",
+  "description": "Convert plain text passages into beautifully formatted Instagram carousel slides with AI chunking, customizable themes, slide editing, export options, and image prompt suggestions.",
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
