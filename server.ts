@@ -626,6 +626,89 @@ Return JSON mapping each platform key to its complete, distinct post string.`;
     }
   });
 
+  app.post('/api/gemini/repurpose-tones', async (req: Request, res: Response) => {
+    try {
+      const { input, tones = [], product = null, variantIndex = 0 } = req.body ?? {};
+
+      if (typeof input !== 'string' || !input.trim()) {
+        return res.status(400).json({ error: 'Input copy is required.' });
+      }
+      const safeTones: string[] = Array.isArray(tones)
+        ? tones.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+        : [];
+      if (safeTones.length === 0) {
+        return res.status(400).json({ error: 'At least one tone is required.' });
+      }
+      const safeProduct = product && typeof product === 'object' ? (product as BrandProduct) : null;
+      const safeVariantIndex = Number(variantIndex) || 0;
+
+      const { VOICE_RULES } = await import('./src/data/repurposeTemplates.ts');
+      const guidanceMap = new Map(VOICE_RULES.map((r) => [r.label, r.guidance]));
+
+      const toneInstructions = safeTones
+        .map((t) => `- "${t}": ${guidanceMap.get(t) || `Write clearly in a ${t} tone.`}`)
+        .join('\n');
+
+      const productContext = safeProduct
+        ? `Linked product (mention only if it fits the source): "${safeProduct.name}" (${safeProduct.absorbency}) - ${safeProduct.description}.`
+        : 'Brand: Wonder Pads (handmade custom-fit reusable cloth pads made by a small solo maker in Singapore).';
+
+      const prompt = `You are a brand voice copywriter for Wonder Pads.
+Rewrite the Source Text once for EACH tone below (rewrite pass #${safeVariantIndex + 1}).
+
+RULES:
+- Keep the SAME message, facts and meaning in every version. Only the tone, wording and emphasis change.
+- Do NOT turn it into platform-specific formats: no slide labels, no video script cues, no hashtags unless the source already has them.
+- Keep roughly the same length and structure as the Source Text (about 0.8x to 1.3x).
+- Keep the first-person maker voice if the source uses it.
+- Do NOT invent personal stories, numbers, prices or facts that are not in the Source Text.
+- Each version must open differently and must not reuse the same joke or phrase as another version.
+- Warm, honest, zero shame around periods and bodies. No stiff corporate jargon.
+
+${productContext}
+
+Source Text:
+"""
+${input}
+"""
+
+Tones:
+${toneInstructions}
+
+Return JSON mapping each tone name exactly as written above to its rewritten text.`;
+
+      const schemaProperties: Record<string, { type: Type }> = {};
+      for (const t of safeTones) {
+        schemaProperties[t] = { type: Type.STRING };
+      }
+
+      const ai = getGeminiClient();
+      const response = await generateTextWithRetry(ai, {
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: schemaProperties,
+            required: safeTones,
+          },
+        },
+      });
+
+      const json = JSON.parse(response.text || '{}');
+      const results: Record<string, string> = {};
+      for (const t of safeTones) {
+        if (typeof json[t] === 'string' && json[t].trim()) {
+          results[t] = json[t].trim();
+        }
+      }
+
+      return res.json({ results });
+    } catch (err) {
+      return handleGeminiError(err, res);
+    }
+  });
+
   app.post('/api/gemini/ideas', async (_req: Request, res: Response) => {
     try {
       const ai = getGeminiClient();
