@@ -17,8 +17,6 @@ import {
   BookOpen,
   X,
   History,
-  Plus,
-  Minus,
   MessageSquare,
   Sun,
   Heart,
@@ -27,9 +25,7 @@ import {
   FileText,
   ClipboardPaste,
   FileSpreadsheet,
-  Menu,
-  ChevronDown,
-  Shuffle
+  Menu
 } from 'lucide-react';
 import {
   REPURPOSE_TEMPLATES,
@@ -38,26 +34,22 @@ import {
   DEFAULT_IDEAS,
   VOICE_RULES,
   DEFAULT_ACTIVE_TONES,
-  assignTonesToPlatforms,
   BrandProduct,
   CopyBlock,
   ContentIdea
 } from '../data/repurposeTemplates';
 import {
-  aiRepurposeAll,
-  aiGenerateSingle,
+  aiRewriteInTones,
+  aiRewriteSingleTone,
   aiGenerateIdeas
 } from '../services/repurposeAi';
 import { Slide } from '../types';
-import { parseRepurposedCarouselToSlides } from '../utils/repurposeParser';
 import { appendSavedWriting } from '../utils/studioStorage';
 import {
   toSimpleText,
   compileWholeRepurposedText,
   compileRepurposedSimpleText,
-  copyTextToClipboard,
-  buildCanvaBulkCsvForDeck,
-  downloadCsvFile
+  copyTextToClipboard
 } from '../utils/textFormatter';
 
 // Platform Icon Renderer using Lucide icons
@@ -553,28 +545,18 @@ interface RepurposeScreenProps {
 
 export function RepurposeScreen({
   onBackToStudio,
-  onSendToCarousel,
   onOpenContentLibrary,
-  defaultInput = '',
-  handle = '@wonderpads'
+  defaultInput = ''
 }: RepurposeScreenProps) {
   const { show: toast, Toast } = useRpToast();
 
   const [input, setInput] = useState<string>(defaultInput);
-  const [platforms, setPlatforms] = useState<string[]>([
-    'instagram-caption',
-    'instagram-carousel',
-    'tiktok-hook',
-    'story-frames'
-  ]);
   const [outputs, setOutputs] = useState<Record<string, string | string[]>>({});
   const [loading, setLoading] = useState<boolean>(false);
   const [showBlocks, setShowBlocks] = useState<boolean>(false);
   const [showIdeas, setShowIdeas] = useState<boolean>(false);
   const [showHistory, setShowHistory] = useState<boolean>(false);
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
-  const [platformsOpen, setPlatformsOpen] = useState<boolean>(false);
-  const [toneOpen, setToneOpen] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const [ideas, setIdeas] = useState<ContentIdea[]>(DEFAULT_IDEAS);
   const [ideasLoading, setIdeasLoading] = useState<boolean>(false);
@@ -582,21 +564,7 @@ export function RepurposeScreen({
   const [variantCount, setVariantCount] = useState<number>(1);
   const [aiProvider, setAiProvider] = useState<'built-in' | 'gemini'>('gemini');
   const [selectedVoices, setSelectedVoices] = useState<string[]>(DEFAULT_ACTIVE_TONES);
-  const [manualPlatformTones, setManualPlatformTones] = useState<Record<string, string>>({});
-  const [toneRotation, setToneRotation] = useState<number>(0);
   const [activeVariant, setActiveVariant] = useState<Record<string, number>>({});
-
-  // Slide counts for platforms with variableCount
-  const [counts, setCounts] = useState<Record<string, number>>(() => {
-    const c: Record<string, number> = {};
-    for (const [key, tmpl] of Object.entries(REPURPOSE_TEMPLATES)) {
-      if (tmpl.variableCount) c[key] = tmpl.defaultCount || 6;
-    }
-    return c;
-  });
-  const [autoPlatforms, setAutoPlatforms] = useState<Record<string, boolean>>({
-    'instagram-carousel': true
-  });
 
   // History Storage
   const [savedHistory, setSavedHistory] = useState<HistoryItem[]>(() => {
@@ -608,13 +576,11 @@ export function RepurposeScreen({
   });
 
   const linkedProduct = BRAND_PRODUCTS.find((p) => p.id === linkedProductId) || null;
-  const effectivePlatformTones = assignTonesToPlatforms(
-    platforms,
-    selectedVoices,
-    manualPlatformTones,
-    true,
-    toneRotation
-  );
+
+  // Tones in a stable order (same order as the tone list), limited to the ones picked
+  const tones = VOICE_RULES.map((r) => r.label).filter((l) => selectedVoices.includes(l));
+  const outputKeys = Object.keys(outputs);
+  const labelFor = (key: string) => REPURPOSE_TEMPLATES[key]?.label || key;
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -623,11 +589,7 @@ export function RepurposeScreen({
       }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMenuOpen(false);
-        setPlatformsOpen(false);
-        setToneOpen(false);
-      }
+      if (e.key === 'Escape') setMenuOpen(false);
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
@@ -642,25 +604,15 @@ export function RepurposeScreen({
     try {
       const draft = JSON.parse(sessionStorage.getItem('wpr-repurpose-draft') || '{}');
       if (draft.input && !defaultInput) setInput(draft.input);
-      if (draft.platforms) setPlatforms(draft.platforms);
-      if (draft.outputs) setOutputs(draft.outputs);
-      if (draft.counts) setCounts((prev) => ({ ...prev, ...draft.counts }));
-      if (draft.autoPlatforms) setAutoPlatforms((prev) => ({ ...prev, ...draft.autoPlatforms }));
+      // Older drafts stored platform-based outputs, so only restore outputs from the tone-based version
+      if (draft.version >= 4 && draft.outputs) setOutputs(draft.outputs);
       if (draft.linkedProductId) setLinkedProductId(draft.linkedProductId);
       if (draft.variantCount) setVariantCount(draft.variantCount);
-      if (draft.activeVariant) setActiveVariant(draft.activeVariant);
+      if (draft.version >= 4 && draft.activeVariant) setActiveVariant(draft.activeVariant);
       if (draft.version >= 3 && Array.isArray(draft.selectedVoices) && draft.selectedVoices.length > 0) {
         setSelectedVoices(draft.selectedVoices);
       }
-      if (draft.manualPlatformTones && typeof draft.manualPlatformTones === 'object') {
-        setManualPlatformTones(draft.manualPlatformTones);
-      }
-      if (typeof draft.toneRotation === 'number') {
-        setToneRotation(draft.toneRotation);
-      }
-      if (draft.version >= 2 && draft.aiProvider) {
-        setAiProvider(draft.aiProvider);
-      }
+      if (draft.version >= 2 && draft.aiProvider) setAiProvider(draft.aiProvider);
     } catch {}
   }, []);
 
@@ -668,35 +620,17 @@ export function RepurposeScreen({
     sessionStorage.setItem(
       'wpr-repurpose-draft',
       JSON.stringify({
-        version: 3,
+        version: 4,
         input,
-        platforms,
         outputs,
-        counts,
-        autoPlatforms,
         linkedProductId,
         variantCount,
         activeVariant,
         selectedVoices,
-        manualPlatformTones,
-        toneRotation,
         aiProvider
       })
     );
-  }, [
-    input,
-    platforms,
-    outputs,
-    counts,
-    autoPlatforms,
-    linkedProductId,
-    variantCount,
-    activeVariant,
-    selectedVoices,
-    manualPlatformTones,
-    toneRotation,
-    aiProvider
-  ]);
+  }, [input, outputs, linkedProductId, variantCount, activeVariant, selectedVoices, aiProvider]);
 
   const toggleVoice = (label: string) => {
     setSelectedVoices((prev) => {
@@ -707,19 +641,10 @@ export function RepurposeScreen({
     });
   };
 
-  const handleShuffleTones = () => {
-    setManualPlatformTones({});
-    setToneRotation((r) => (r + 1) % Math.max(1, selectedVoices.length));
-  };
-
-  const togglePlatform = (p: string) => {
-    setPlatforms((prev) => (prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]));
-  };
-
-  const getActive = (platform: string): string => {
-    const val = outputs[platform];
+  const getActive = (key: string): string => {
+    const val = outputs[key];
     if (val === undefined || val === '__LOADING__') return (val as string) || '';
-    if (Array.isArray(val)) return val[activeVariant[platform] || 0] || val[0] || '';
+    if (Array.isArray(val)) return val[activeVariant[key] || 0] || val[0] || '';
     return val;
   };
 
@@ -728,28 +653,25 @@ export function RepurposeScreen({
       toast('Write your idea first');
       return;
     }
-    if (platforms.length === 0) {
-      toast('Pick at least one platform');
+    if (tones.length === 0) {
+      toast('Pick at least one tone');
       return;
     }
     setLoading(true);
 
     const skel: Record<string, string> = {};
-    platforms.forEach((p) => (skel[p] = '__LOADING__'));
+    tones.forEach((t) => (skel[t] = '__LOADING__'));
     setOutputs(skel);
+    setActiveVariant({});
 
     try {
       // For variant count > 1, call multiple times
       const runs: Array<Promise<Record<string, string>>> = [];
       for (let i = 0; i < variantCount; i++) {
         runs.push(
-          aiRepurposeAll({
+          aiRewriteInTones({
             input,
-            platforms,
-            counts,
-            autoPlatforms,
-            voices: selectedVoices,
-            platformTones: effectivePlatformTones,
+            tones,
             product: linkedProduct,
             provider: aiProvider,
             variantIndex: i
@@ -760,15 +682,14 @@ export function RepurposeScreen({
       const allResults = await Promise.all(runs);
       const merged: Record<string, string | string[]> = {};
 
-      for (const p of platforms) {
+      for (const t of tones) {
         const variants = allResults
-          .map((r) => r[p])
+          .map((r) => r[t])
           .filter((v) => v !== undefined && v !== null);
-        merged[p] = variants.length === 1 ? variants[0] : variants;
+        merged[t] = variants.length === 1 ? variants[0] : variants;
       }
 
       setOutputs(merged);
-      setActiveVariant({});
 
       const flatOutputs: Record<string, string> = {};
       for (const [k, v] of Object.entries(merged)) {
@@ -784,7 +705,7 @@ export function RepurposeScreen({
         outputs: flatOutputs
       });
 
-      toast('Repurposed in distinct tones & saved! 🌸');
+      toast('Rewritten in your tones & saved! 🌸');
     } catch (e: any) {
       console.error(e);
       toast(e.message || 'Generation failed — try again');
@@ -793,61 +714,51 @@ export function RepurposeScreen({
     setLoading(false);
   };
 
-  const regenerateOne = async (platform: string, toneOverride?: string) => {
-    const currentIdx = activeVariant[platform] || 0;
-    const prevValue = outputs[platform];
-    const targetTone = toneOverride || effectivePlatformTones[platform];
+  const regenerateOne = async (tone: string) => {
+    const currentIdx = activeVariant[tone] || 0;
+    const prevValue = outputs[tone];
     setOutputs((prev) => {
-      const val = prev[platform];
+      const val = prev[tone];
       if (Array.isArray(val)) {
         const next = [...val];
         next[currentIdx] = '__LOADING__';
-        return { ...prev, [platform]: next };
+        return { ...prev, [tone]: next };
       }
-      return { ...prev, [platform]: '__LOADING__' };
+      return { ...prev, [tone]: '__LOADING__' };
     });
 
     try {
-      const text = await aiGenerateSingle({
-        platform,
+      const text = await aiRewriteSingleTone({
         input,
+        tone,
         product: linkedProduct,
-        count: counts[platform],
-        isAuto: Boolean(autoPlatforms[platform]),
-        voices: selectedVoices,
-        tone: targetTone,
         provider: aiProvider,
-        variantIndex: currentIdx
+        variantIndex: currentIdx + 1
       });
 
       setOutputs((prev) => {
-        const val = prev[platform];
+        const val = prev[tone];
         if (Array.isArray(val)) {
           const next = [...val];
           next[currentIdx] = text;
-          return { ...prev, [platform]: next };
+          return { ...prev, [tone]: next };
         }
-        return { ...prev, [platform]: text };
+        return { ...prev, [tone]: text };
       });
-      toast(`Rewrote ${REPURPOSE_TEMPLATES[platform]?.shortLabel || platform} (${targetTone})`);
+      toast(`Rewrote in ${tone} tone`);
     } catch (e: any) {
       console.error(e);
       toast(e?.message || 'Regeneration failed');
       setOutputs((prev) => {
         const n = { ...prev };
         if (prevValue !== undefined) {
-          n[platform] = prevValue;
+          n[tone] = prevValue;
         } else {
-          delete n[platform];
+          delete n[tone];
         }
         return n;
       });
     }
-  };
-
-  const handleChangeCardTone = (platform: string, nextTone: string) => {
-    setManualPlatformTones((prev) => ({ ...prev, [platform]: nextTone }));
-    regenerateOne(platform, nextTone);
   };
 
   const saveAll = () => {
@@ -924,52 +835,6 @@ export function RepurposeScreen({
     toast('Press Ctrl+V (or ⌘V) to paste directly into the box');
   };
 
-  const handleSendToCarousel = (platform: string) => {
-    const text = getActive(platform);
-    if (!text || text === '__LOADING__') return;
-
-    // Parse into structured Slide deck
-    const parsedSlides = parseRepurposedCarouselToSlides(
-      text,
-      handle,
-      autoPlatforms[platform] ? undefined : counts['instagram-carousel'] || 6
-    );
-
-    // Also pick up generated caption if available
-    const possibleCaption = typeof outputs['instagram-caption'] === 'string'
-      ? (outputs['instagram-caption'] as string)
-      : Array.isArray(outputs['instagram-caption'])
-      ? (outputs['instagram-caption'][0] as string)
-      : undefined;
-
-    if (onSendToCarousel) {
-      onSendToCarousel(parsedSlides, possibleCaption);
-      toast('Loaded into Write! 🌸');
-    }
-  };
-
-  const handleExportCarouselCsv = (platform: string) => {
-    const text = getActive(platform);
-    if (!text || text === '__LOADING__') return;
-    const parsedSlides = parseRepurposedCarouselToSlides(
-      text,
-      handle,
-      autoPlatforms[platform] ? undefined : counts['instagram-carousel'] || 6
-    );
-    const possibleCaption = typeof outputs['instagram-caption'] === 'string'
-      ? (outputs['instagram-caption'] as string)
-      : Array.isArray(outputs['instagram-caption'])
-      ? (outputs['instagram-caption'][0] as string)
-      : '';
-    const csv = buildCanvaBulkCsvForDeck(
-      parsedSlides[0]?.title || 'Repurposed Carousel',
-      parsedSlides,
-      possibleCaption
-    );
-    downloadCsvFile(csv, `repurpose-carousel-canva.csv`);
-    toast('Downloaded Canva Bulk Create CSV! ✓');
-  };
-
   const copyOne = async (text: string) => {
     try {
       const ok = await copyTextToClipboard(text);
@@ -991,40 +856,30 @@ export function RepurposeScreen({
     }
   };
 
+  const labelMap = (): Record<string, string> => {
+    const m: Record<string, string> = {};
+    outputKeys.forEach((k) => (m[k] = labelFor(k)));
+    return m;
+  };
+
   const copyAllWholeText = async () => {
-    const templateLabels: Record<string, string> = {};
-    for (const [k, v] of Object.entries(REPURPOSE_TEMPLATES)) {
-      templateLabels[k] = v.label;
-    }
-    const compiled = compileWholeRepurposedText(outputs, platforms, activeVariant, templateLabels);
+    const compiled = compileWholeRepurposedText(outputs, outputKeys, activeVariant, labelMap());
     if (!compiled || !compiled.trim()) {
       toast('No generated text to copy');
       return;
     }
     const ok = await copyTextToClipboard(compiled);
-    if (ok) {
-      toast('Copied whole generated texts! ✓');
-    } else {
-      toast('Copy failed');
-    }
+    toast(ok ? 'Copied all versions! ✓' : 'Copy failed');
   };
 
   const copyAllSimpleText = async () => {
-    const templateLabels: Record<string, string> = {};
-    for (const [k, v] of Object.entries(REPURPOSE_TEMPLATES)) {
-      templateLabels[k] = v.label;
-    }
-    const compiled = compileRepurposedSimpleText(outputs, platforms, activeVariant, templateLabels);
+    const compiled = compileRepurposedSimpleText(outputs, outputKeys, activeVariant, labelMap());
     if (!compiled || !compiled.trim()) {
       toast('No generated text to copy');
       return;
     }
     const ok = await copyTextToClipboard(compiled);
-    if (ok) {
-      toast('Copied all as simple text! ✓');
-    } else {
-      toast('Copy failed');
-    }
+    toast(ok ? 'Copied all as simple text! ✓' : 'Copy failed');
   };
 
   return (
@@ -1083,14 +938,14 @@ export function RepurposeScreen({
             Repurpose Engine
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#361929] tracking-tight">
-            One idea, <span className="text-[#C574A9] italic font-serif">everywhere.</span>
+            One idea, <span className="text-[#C574A9] italic font-serif">every tone.</span>
           </h2>
           <p className="text-xs sm:text-sm text-[#8C5A78] max-w-xl leading-relaxed">
-            Type your thought once. We shape it for every social platform in your authentic brand voice.
+            Type your thought once. We rewrite the same message in each tone you pick, in your brand voice.
           </p>
         </div>
 
-        {/* Cardless Input Section */}
+        {/* Input Section */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <label className="block text-xs font-extrabold text-[#7A2359] uppercase tracking-wider">
@@ -1189,10 +1044,10 @@ export function RepurposeScreen({
 
                   <div className="border-t border-[#F2E4EC]" />
 
-                  {/* Variants per platform */}
+                  {/* Variants per tone */}
                   <div className="space-y-1.5 px-1">
                     <span className="text-[10px] font-extrabold text-[#7A2359] uppercase tracking-wider block">
-                      Variants per platform
+                      Versions per tone
                     </span>
                     <div className="bg-[#FAF0F5] border border-[#E8C5D8] rounded-xl p-1 flex items-center gap-1">
                       {[1, 2, 3].map((n) => {
@@ -1223,7 +1078,7 @@ export function RepurposeScreen({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onPaste={() => toast('Text pasted into box! ✓')}
-            placeholder="e.g. New organic cotton day pad just dropped with bamboo charcoal core, dual leak-proof snap wings, zero plastic rash, breathable and washable..."
+            placeholder="Paste or type the content you want rewritten, e.g. New organic cotton day pad just dropped with bamboo charcoal core, dual leak-proof snap wings, breathable and washable..."
             rows={5}
             className="w-full p-3.5 sm:p-4 bg-white border border-[#E8C5D8] rounded-2xl text-sm sm:text-base text-[#361929] placeholder-[#8C5A78]/50 focus:outline-none focus:border-[#C574A9] shadow-2xs transition resize-y leading-relaxed"
           />
@@ -1284,54 +1139,54 @@ export function RepurposeScreen({
           )}
         </div>
 
-        {/* Multiselect Platform Modal Trigger */}
+        {/* Tone chips: pick one or more, no platform needed */}
         <div className="space-y-1.5">
-          <span className="text-xs font-extrabold text-[#7A2359] uppercase tracking-wider block">
-            Make it for…
-          </span>
-
-          <button
-            type="button"
-            onClick={() => setPlatformsOpen(true)}
-            className="w-full h-11 px-3.5 bg-white hover:bg-[#FAF0F5]/60 border border-[#E8C5D8] rounded-2xl flex items-center justify-between gap-2 text-left transition cursor-pointer shadow-2xs"
-            aria-expanded={platformsOpen}
-            aria-haspopup="dialog"
-          >
-            <div className="flex items-center gap-2 min-w-0 flex-1">
-              <Layers className="w-4 h-4 text-[#B85593] shrink-0" />
-              <span className="text-xs sm:text-sm font-bold text-[#361929] truncate">
-                {platforms.length === 0
-                  ? 'Select platforms…'
-                  : platforms
-                      .map((key) => {
-                        const tmpl = REPURPOSE_TEMPLATES[key];
-                        if (!tmpl) return key;
-                        const label = tmpl.shortLabel || tmpl.label;
-                        if (tmpl.variableCount) {
-                          const isAuto = Boolean(tmpl.supportsAuto && autoPlatforms[key]);
-                          const countLabel = isAuto
-                            ? 'Auto'
-                            : counts[key] || tmpl.defaultCount || 6;
-                          return `${label} (${countLabel})`;
-                        }
-                        return label;
-                      })
-                      .join(', ')}
-              </span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-extrabold text-[#7A2359] uppercase tracking-wider block">
+              Rewrite it in…
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSelectedVoices(VOICE_RULES.map((v) => v.label))}
+                className="text-[11px] font-bold text-[#7A2359] hover:underline cursor-pointer"
+              >
+                Select all
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedVoices(DEFAULT_ACTIVE_TONES)}
+                className="text-[11px] font-bold text-[#8C5A78] hover:text-[#7A2359] cursor-pointer"
+              >
+                Reset
+              </button>
             </div>
-
-            <div className="flex items-center gap-1.5 shrink-0">
-              {platforms.length > 0 && (
-                <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#361929] text-white tabular-nums">
-                  {platforms.length}
-                </span>
-              )}
-              <ChevronDown className="w-4 h-4 text-[#8C5A78]" />
-            </div>
-          </button>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {VOICE_RULES.map((r) => {
+              const active = selectedVoices.includes(r.label);
+              return (
+                <button
+                  key={r.label}
+                  type="button"
+                  onClick={() => toggleVoice(r.label)}
+                  aria-pressed={active}
+                  title={r.desc}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${
+                    active
+                      ? 'bg-[#361929] text-white border-[#361929]'
+                      : 'bg-white text-[#7A2359] border-[#E8C5D8] hover:bg-[#FAF0F5]'
+                  }`}
+                >
+                  {active && <Check className="w-3 h-3 stroke-[3]" />}
+                  <span>{r.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Gemini Toggle + Tone Popup Trigger */}
+        {/* Gemini Toggle */}
         <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white border border-[#E8C5D8] rounded-2xl shadow-2xs">
           <button
             type="button"
@@ -1367,68 +1222,59 @@ export function RepurposeScreen({
               />
             </span>
           </button>
-
-          <button
-            type="button"
-            onClick={() => setToneOpen(true)}
-            aria-expanded={toneOpen}
-            aria-haspopup="dialog"
-            className="h-8 px-3 rounded-xl bg-[#FAF0F5] hover:bg-[#F3D8E8] border border-[#E8C5D8] text-[#361929] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer min-w-0 max-w-[65%]"
-          >
-            <span className="truncate">
-              {selectedVoices.length === 1
-                ? selectedVoices[0]
-                : `Mix Tones (${selectedVoices.length})`}
-            </span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#8C5A78] shrink-0" />
-          </button>
+          <span className="text-[11px] font-bold text-[#8C5A78] tabular-nums">
+            {tones.length} {tones.length === 1 ? 'tone' : 'tones'} selected
+          </span>
         </div>
 
-        {/* Primary Repurpose Action Button */}
+        {/* Primary Action Button */}
         <button
           onClick={runRepurpose}
           disabled={loading}
           className="w-full py-3.5 px-6 rounded-2xl bg-[#C574A9] hover:bg-[#B35E96] active:bg-[#9E4D82] text-white font-extrabold text-base shadow-md transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-98 disabled:opacity-50"
         >
           <Sparkles className={`w-5 h-5 text-white ${loading ? 'animate-spin' : ''}`} />
-          <span>{loading ? 'Writing posts in brand voice…' : 'Write it for me across platforms'}</span>
+          <span>
+            {loading
+              ? 'Rewriting in your tones…'
+              : tones.length === 1
+              ? `Rewrite in ${tones[0]} tone`
+              : `Rewrite in ${tones.length} tones`}
+          </span>
         </button>
 
         {/* Outputs Feed */}
-        {Object.keys(outputs).length > 0 && (
+        {outputKeys.length > 0 && (
           <div className="space-y-4 pt-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E8C5D8] p-3.5 sm:p-4 rounded-2xl shadow-xs">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-extrabold text-[#7A2359] tracking-tight">
-                  Repurposed Posts · <span className="font-mono tabular-nums">{platforms.filter((p) => outputs[p] !== undefined).length}</span>
+                  Rewritten Versions · <span className="font-mono tabular-nums">{outputKeys.length}</span>
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                {/* Copy Whole Generated Texts */}
                 <button
                   onClick={copyAllWholeText}
                   className="h-8 px-3 rounded-xl bg-[#F3D8E8] hover:bg-[#E8B8D8] text-[#7A2359] border border-[#D892C2] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shadow-2xs"
-                  title="Copy whole generated texts across all platforms into one document"
+                  title="Copy every version into one document"
                 >
                   <Copy className="w-3.5 h-3.5 text-[#B85593]" />
                   <span>Copy Whole Texts</span>
                 </button>
 
-                {/* Copy All as Simple Text */}
                 <button
                   onClick={copyAllSimpleText}
                   className="h-8 px-3 rounded-xl bg-white hover:bg-[#FAF0F5] text-[#7A2359] border border-[#E8C5D8] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shadow-2xs"
-                  title="Copy all generated posts as clean, simple text without markdown or cues"
+                  title="Copy all versions as clean, simple text"
                 >
                   <FileText className="w-3.5 h-3.5 text-[#8C5A78]" />
                   <span>Simple Text</span>
                 </button>
 
-                {/* Save All */}
                 <button
                   onClick={saveAll}
                   className="h-8 px-3 rounded-xl bg-white hover:bg-[#FAF0F5] text-[#8C5A78] hover:text-[#7A2359] border border-[#E8C5D8] text-xs font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shadow-2xs"
-                  title="Save all generated posts"
+                  title="Save all versions"
                 >
                   <Save className="w-3.5 h-3.5 text-[#8C5A78]" />
                   <span>Save all</span>
@@ -1436,364 +1282,56 @@ export function RepurposeScreen({
               </div>
             </div>
 
-            {platforms
-              .filter((p) => outputs[p] !== undefined)
-              .map((p) => {
-                const tmpl = REPURPOSE_TEMPLATES[p];
-                const val = outputs[p];
-                const variants = Array.isArray(val) ? val : [val];
-                const activeIdx = activeVariant[p] || 0;
-                const currentText = variants[activeIdx];
-                const isLoading = currentText === '__LOADING__';
+            {outputKeys.map((k) => {
+              const val = outputs[k];
+              const variants = Array.isArray(val) ? val : [val];
+              const activeIdx = activeVariant[k] || 0;
+              const currentText = variants[activeIdx];
+              const isLoading = currentText === '__LOADING__';
 
-                return (
-                  <RpOutputCard
-                    key={p}
-                    platformKey={p}
-                    title={tmpl?.label || p}
-                    text={currentText}
-                    isLoading={isLoading}
-                    assignedTone={effectivePlatformTones[p]}
-                    onChangeTone={(nextTone) => handleChangeCardTone(p, nextTone)}
-                    variants={variants}
-                    activeIdx={activeIdx}
-                    onSwitchVariant={(i) => setActiveVariant((prev) => ({ ...prev, [p]: i }))}
-                    onCopy={() => copyOne(currentText)}
-                    onCopySimple={() => copyOneSimple(currentText)}
-                    onRegen={() => regenerateOne(p)}
-                    onEdit={(newText) =>
-                      setOutputs((prev) => {
-                        const v = prev[p];
-                        if (Array.isArray(v)) {
-                          const next = [...v];
-                          next[activeIdx] = newText;
-                          return { ...prev, [p]: next };
-                        }
-                        return { ...prev, [p]: newText };
-                      })
-                    }
-                    onSendToCarousel={() => handleSendToCarousel(p)}
-                    onExportCanvaCsv={
-                      p === 'instagram-carousel' ? () => handleExportCarouselCsv(p) : undefined
-                    }
-                  />
-                );
-              })}
+              return (
+                <RpOutputCard
+                  key={k}
+                  platformKey={k}
+                  title={labelFor(k)}
+                  text={currentText}
+                  isLoading={isLoading}
+                  variants={variants}
+                  activeIdx={activeIdx}
+                  onSwitchVariant={(i) => setActiveVariant((prev) => ({ ...prev, [k]: i }))}
+                  onCopy={() => copyOne(currentText)}
+                  onCopySimple={() => copyOneSimple(currentText)}
+                  onRegen={() => regenerateOne(k)}
+                  onEdit={(newText) =>
+                    setOutputs((prev) => {
+                      const v = prev[k];
+                      if (Array.isArray(v)) {
+                        const next = [...v];
+                        next[activeIdx] = newText;
+                        return { ...prev, [k]: next };
+                      }
+                      return { ...prev, [k]: newText };
+                    })
+                  }
+                />
+              );
+            })}
           </div>
         )}
 
         {/* Empty State */}
-        {Object.keys(outputs).length === 0 && !loading && (
+        {outputKeys.length === 0 && !loading && (
           <div className="text-center py-12 px-4 bg-white border border-dashed border-[#E8C5D8] rounded-3xl space-y-2">
             <span className="text-4xl">🌸</span>
             <h3 className="text-base font-extrabold text-[#361929]">
-              Your posts will bloom here.
+              Your rewrites will bloom here.
             </h3>
             <p className="text-xs text-[#8C5A78] max-w-sm mx-auto">
-              Type an idea above, pick your favorite platforms, and tap "Write it for me" to craft viral copy tailored for each channel.
+              Add your content above, pick the tones you want, and tap the button to get the same message in each tone.
             </p>
           </div>
         )}
       </div>
-
-      {/* Platforms Multiselect Modal */}
-      {platformsOpen && (
-        <div
-          onClick={() => setPlatformsOpen(false)}
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-in fade-in duration-150"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Select platforms"
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl border border-[#E8C5D8] overflow-hidden"
-          >
-            {/* Header */}
-            <div className="px-5 py-3.5 border-b border-[#E8C5D8] flex items-center justify-between gap-2 bg-[#FAF0F5]/60">
-              <div>
-                <h2 className="text-base font-extrabold text-[#361929]">Make it for…</h2>
-                <p className="text-[11px] font-bold text-[#8C5A78]">
-                  {platforms.length} of {Object.keys(REPURPOSE_TEMPLATES).length} selected
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPlatforms(Object.keys(REPURPOSE_TEMPLATES))}
-                  className="text-[11px] font-bold text-[#7A2359] hover:underline cursor-pointer"
-                >
-                  Select all
-                </button>
-                {platforms.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => setPlatforms([])}
-                    className="text-[11px] font-bold text-[#8C5A78] hover:text-rose-600 cursor-pointer"
-                  >
-                    Clear
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setPlatformsOpen(false)}
-                  className="w-8 h-8 rounded-xl bg-white hover:bg-[#FAF0F5] text-[#8C5A78] flex items-center justify-center transition cursor-pointer border border-[#E8C5D8]"
-                  aria-label="Close platforms modal"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Platform List */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-1">
-              {Object.entries(REPURPOSE_TEMPLATES).map(([key, tmpl]) => {
-                const active = platforms.includes(key);
-                const hasStepper = Boolean(tmpl.variableCount);
-                const supportsAuto = Boolean(tmpl.supportsAuto);
-                const isAuto = supportsAuto && Boolean(autoPlatforms[key]);
-                const n = counts[key] || tmpl.defaultCount || 6;
-
-                const bumpCount = (delta: number) => {
-                  const min = tmpl.minCount || 2;
-                  const max = tmpl.maxCount || 10;
-                  const clamped = Math.max(min, Math.min(max, n + delta));
-                  if (supportsAuto) {
-                    setAutoPlatforms((prev) => ({ ...prev, [key]: false }));
-                  }
-                  setCounts((prev) => ({ ...prev, [key]: clamped }));
-                };
-
-                return (
-                  <div
-                    key={key}
-                    onClick={() => togglePlatform(key)}
-                    role="option"
-                    aria-selected={active}
-                    className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl cursor-pointer transition border ${
-                      active
-                        ? 'bg-[#FAF0F5] border-[#E8C5D8]'
-                        : 'bg-white border-transparent hover:bg-[#FAF0F5]/50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition ${
-                          active
-                            ? 'bg-[#361929] border-[#361929] text-white'
-                            : 'bg-white border-[#D8B6CB] text-transparent'
-                        }`}
-                      >
-                        <Check className="w-3 h-3 stroke-[3]" />
-                      </span>
-                      <span className="text-[#B85593] shrink-0">
-                        {renderPlatformIcon(key, 15)}
-                      </span>
-                      <span className="text-xs sm:text-sm font-bold text-[#361929] truncate">
-                        {tmpl.label}
-                      </span>
-                    </div>
-
-                    {hasStepper && active && (
-                      <div
-                        className="flex items-center gap-1 shrink-0"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {supportsAuto && !isAuto && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setAutoPlatforms((prev) => ({ ...prev, [key]: true }))
-                            }
-                            className="text-[10px] font-bold bg-[#F3D8E8] hover:bg-[#E8B8D8] text-[#7A2359] rounded-full px-2 py-0.5 cursor-pointer transition"
-                            title="Switch back to automatic slide count"
-                          >
-                            Auto
-                          </button>
-                        )}
-                        <div className="flex items-center bg-[#361929] text-white rounded-full px-1.5 py-0.5 gap-1">
-                          <button
-                            type="button"
-                            onClick={() => bumpCount(-1)}
-                            disabled={!isAuto && n <= (tmpl.minCount || 2)}
-                            className="w-4 h-4 rounded-full flex items-center justify-center hover:bg-white/25 cursor-pointer disabled:opacity-40"
-                            title="Decrease count"
-                          >
-                            <Minus className="w-2.5 h-2.5" />
-                          </button>
-                          <span className="text-[11px] font-mono font-bold min-w-[18px] text-center px-0.5">
-                            {isAuto ? 'Auto' : n}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => bumpCount(1)}
-                            disabled={!isAuto && n >= (tmpl.maxCount || 10)}
-                            className="w-4 h-4 rounded-full flex items-center justify-center hover:bg-white/25 cursor-pointer disabled:opacity-40"
-                            title="Increase count"
-                          >
-                            <Plus className="w-2.5 h-2.5" />
-                          </button>
-                        </div>
-                      </div>
-                    )}
-
-                    {hasStepper && !active && (
-                      <span className="text-[10px] text-[#8C5A78] font-mono shrink-0">
-                        {isAuto ? 'Auto' : `${n} slides`}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Footer */}
-            <div className="px-5 py-3 border-t border-[#E8C5D8] bg-[#FAF0F5]/40 flex justify-end">
-              <button
-                type="button"
-                onClick={() => setPlatformsOpen(false)}
-                className="px-4 py-1.5 rounded-full bg-[#361929] text-white text-xs font-bold cursor-pointer hover:opacity-90 transition"
-              >
-                Done
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Tone Picker Modal */}
-      {toneOpen && (
-        <div
-          onClick={() => setToneOpen(false)}
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-in fade-in duration-150"
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Brand tone and voice"
-            onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl max-w-md w-full max-h-[85vh] flex flex-col shadow-2xl border border-[#E8C5D8] overflow-hidden"
-          >
-            {/* Header */}
-            <div className="px-5 py-3.5 border-b border-[#E8C5D8] flex items-center justify-between gap-2 bg-[#FAF0F5]/60">
-              <div>
-                <h2 className="text-base font-extrabold text-[#361929]">Tone Mix Across Platforms</h2>
-                <p className="text-[11px] font-bold text-[#8C5A78]">
-                  Each platform gets its own tone ({selectedVoices.length} in rotation)
-                </p>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handleShuffleTones}
-                  className="h-8 px-2.5 rounded-xl bg-white hover:bg-[#FAF0F5] text-[#7A2359] text-[11px] font-bold border border-[#E8C5D8] inline-flex items-center gap-1 cursor-pointer transition"
-                  title="Shuffle which tone goes to which platform"
-                >
-                  <Shuffle className="w-3 h-3" />
-                  <span>Shuffle</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setToneOpen(false)}
-                  className="w-8 h-8 rounded-xl bg-white hover:bg-[#FAF0F5] text-[#8C5A78] flex items-center justify-center transition cursor-pointer border border-[#E8C5D8]"
-                  aria-label="Close tone modal"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Live Platform -> Tone Pairing Strip */}
-            {platforms.length > 0 && (
-              <div className="px-4 py-2.5 bg-[#FAF0F5]/50 border-b border-[#F2E4EC] space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#7A2359]">
-                    Next Run Pairings
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setManualPlatformTones({});
-                      setSelectedVoices(VOICE_RULES.map((v) => v.label));
-                    }}
-                    className="text-[10px] font-bold text-[#7A2359] hover:underline cursor-pointer"
-                  >
-                    Select all tones
-                  </button>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-32 overflow-y-auto">
-                  {platforms.map((p) => {
-                    const tmpl = REPURPOSE_TEMPLATES[p];
-                    const toneVal = effectivePlatformTones[p] || selectedVoices[0] || 'Relatable';
-                    return (
-                      <div
-                        key={p}
-                        className="flex items-center justify-between gap-1.5 bg-white border border-[#E8C5D8] rounded-xl px-2 py-1"
-                      >
-                        <span className="text-[11px] font-bold text-[#361929] truncate">
-                          {tmpl?.shortLabel || tmpl?.label || p}
-                        </span>
-                        <select
-                          aria-label={`Assign tone for ${tmpl?.label || p}`}
-                          value={toneVal}
-                          onChange={(e) =>
-                            setManualPlatformTones((prev) => ({
-                              ...prev,
-                              [p]: e.target.value
-                            }))
-                          }
-                          className="text-[11px] font-extrabold text-[#7A2359] bg-[#FAF0F5] rounded-lg px-1.5 py-0.5 border border-[#E8C5D8] cursor-pointer focus:outline-none"
-                        >
-                          {VOICE_RULES.map((r) => (
-                            <option key={r.label} value={r.label}>
-                              {r.label}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Tappable Tone Cards */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-2">
-              {VOICE_RULES.map((r) => {
-                const active = selectedVoices.includes(r.label);
-                return (
-                  <button
-                    key={r.label}
-                    type="button"
-                    onClick={() => toggleVoice(r.label)}
-                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl border text-left transition cursor-pointer ${
-                      active
-                        ? 'bg-[#FAF0F5] border-[#C574A9] shadow-2xs'
-                        : 'bg-white border-[#E8C5D8] hover:bg-[#FAF0F5]/50'
-                    }`}
-                  >
-                    <span
-                      className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition ${
-                        active
-                          ? 'bg-[#361929] border-[#361929] text-white'
-                          : 'bg-white border-[#D8B6CB] text-transparent'
-                      }`}
-                    >
-                      <Check className="w-3 h-3 stroke-[3]" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs sm:text-sm font-extrabold text-[#361929]">
-                        {r.label}
-                      </div>
-                      <div className="text-[11px] text-[#8C5A78]">{r.desc}</div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Ideas Modal */}
       {showIdeas && (
@@ -1814,6 +1352,7 @@ export function RepurposeScreen({
         onLoadHistory={(item) => {
           setInput(item.sourceText);
           setOutputs(item.outputs);
+          setActiveVariant({});
           toast('Loaded saved session! ✨');
         }}
         onDeleteHistory={(id) => {
