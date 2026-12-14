@@ -168,6 +168,95 @@ export async function aiGenerateSingle(params: {
   );
 }
 
+export interface ToneRewriteRequest {
+  input: string;
+  tones: string[];
+  product?: BrandProduct | null;
+  provider?: 'built-in' | 'gemini';
+  variantIndex?: number;
+}
+
+/**
+ * Rewrites the SAME content once per selected tone. No platform needed.
+ * Returns a map of tone label -> rewritten text.
+ */
+export async function aiRewriteInTones(params: ToneRewriteRequest): Promise<Record<string, string>> {
+  const { input, tones, product, provider = 'gemini', variantIndex = 0 } = params;
+  if (!input.trim() || tones.length === 0) return {};
+
+  if (provider === 'gemini') {
+    const response = await fetch('/api/gemini/repurpose-tones', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ input, tones, product: product ?? null, variantIndex })
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(
+        typeof data?.error === 'string' && data.error
+          ? data.error
+          : 'Gemini AI could not rewrite this right now.'
+      );
+    }
+
+    const results = (data?.results && typeof data.results === 'object'
+      ? data.results
+      : {}) as Record<string, string>;
+
+    if (Object.keys(results).length === 0) {
+      throw new Error('Gemini AI returned empty results. Please try again.');
+    }
+
+    const completed: Record<string, string> = {};
+    for (const t of tones) {
+      completed[t] =
+        typeof results[t] === 'string' && results[t].trim()
+          ? results[t].trim()
+          : rewriteBuiltIn(input, t, product);
+    }
+    return completed;
+  }
+
+  const outputs: Record<string, string> = {};
+  for (const t of tones) outputs[t] = rewriteBuiltIn(input, t, product);
+  return outputs;
+}
+
+/**
+ * Rewrites the same content in one tone only (used by the per-card regenerate button).
+ */
+export async function aiRewriteSingleTone(params: {
+  input: string;
+  tone: string;
+  product?: BrandProduct | null;
+  provider?: 'built-in' | 'gemini';
+  variantIndex?: number;
+}): Promise<string> {
+  const { input, tone, product, provider = 'gemini', variantIndex = 0 } = params;
+  const result = await aiRewriteInTones({
+    input,
+    tones: [tone],
+    product,
+    provider,
+    variantIndex
+  });
+  return result[tone] || rewriteBuiltIn(input, tone, product);
+}
+
+/**
+ * Simple offline fallback: wraps the original text with a tone-specific opener and closer.
+ */
+function rewriteBuiltIn(input: string, tone: string, product?: BrandProduct | null): string {
+  const clean = input.trim();
+  const theme = detectTheme(clean);
+  const { lead } = extractSentencesAndPoints(clean);
+  const prodDetail = product ? `${product.name} (${product.absorbency})` : 'custom-fit handmade cloth pads';
+  const tp = buildToneProfile(tone, lead, prodDetail, theme);
+  const rest = clean.startsWith(lead) ? clean.slice(lead.length).trim() : clean;
+  return [tp.hookPrefix, rest, tp.outroQuestion].filter(Boolean).join('\n\n');
+}
+
 type TopicTheme = 'maker' | 'sizing' | 'care' | 'comfort' | 'eco' | 'general';
 
 function detectTheme(text: string): TopicTheme {
