@@ -38,6 +38,7 @@ import {
   CopyBlock,
   ContentIdea
 } from '../data/repurposeTemplates';
+import { READY_POSTS, SG_CALENDAR_POSTS } from '../data/readyContent';
 import {
   aiRewriteInTones,
   aiRewriteSingleTone,
@@ -534,6 +535,8 @@ export function HistoryCalendarModal({
   );
 }
 
+const LIBRARY_TOTAL = READY_POSTS.length + SG_CALENDAR_POSTS.length;
+
 // ---- Main Repurpose Screen ----
 interface RepurposeScreenProps {
   onBackToStudio: () => void;
@@ -912,10 +915,10 @@ export function RepurposeScreen({
               type="button"
               onClick={onOpenContentLibrary}
               className="h-9 px-3 rounded-xl bg-white hover:bg-[#F3D8E8] text-[#7A2359] border border-[#E8C5D8] flex items-center gap-1.5 transition cursor-pointer text-xs font-bold shadow-2xs whitespace-nowrap shrink-0"
-              title="Browse 159 Wonder Pads posts"
+              title={`Browse ${LIBRARY_TOTAL} Wonder Pads posts`}
             >
               <BookOpen className="w-3.5 h-3.5 text-[#B85593]" />
-              <span className="hidden sm:inline">Library (159)</span>
+              <span className="hidden sm:inline">{`Library (${LIBRARY_TOTAL})`}</span>
               <span className="sm:hidden">Library</span>
             </button>
           )}

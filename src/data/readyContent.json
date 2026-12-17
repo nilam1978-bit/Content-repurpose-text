@@ -1178,129 +1178,6 @@
     "footerLine": ""
   },
   {
-    "id": "wp-library-outside",
-    "ideaId": 2002,
-    "librarySection": "start",
-    "priority": 2,
-    "format": "Carousel",
-    "title": "Do I have to wash a cloth pad in a public toilet?",
-    "hook": "Do I have to wash a cloth pad in a public toilet?",
-    "slides": [
-      {
-        "title": "Wash my cloth pad in a public toilet?",
-        "body": "No. Change it, fold it and take it home."
-      },
-      {
-        "title": "Change into a fresh pad",
-        "body": "Unfasten your used pad and replace it with a clean one. Keep the fresh spare in a separate clean pouch or compartment."
-      },
-      {
-        "title": "Fold the used pad inward",
-        "body": "Fold the soiled side inward and secure the snaps. The used pad stays separate from your clean spare."
-      },
-      {
-        "title": "Store it for the journey home",
-        "body": "Put it in a waterproof wet bag or leak-resistant pouch. Empty the bag when you get home and follow your supplied washing instructions."
-      },
-      {
-        "title": "Change. Fold. Store. Wash later.",
-        "body": "Save this for your next day out. Share it with a friend who has the same question."
-      }
-    ],
-    "caption": "Do I have to wash a cloth pad in a public toilet?\n\nNo. Carry a clean spare in its own pouch or compartment, and a wet bag for the used pad.\n\nChange into the fresh pad, fold the used one inward and take it home in the wet bag. When you get home, empty the bag and follow your Wonder Pads care instructions.\n\nSave this for your next day out. Would you feel comfortable trying cloth pads outside?",
-    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PeriodCare #Ecoclothpad",
-    "notes": "Show a clean demonstration pad and separate clean and used-pad pouches. Do not use real soiled items in the photo.",
-    "confirmation": "",
-    "imageText": "Do I have to wash a cloth pad in a public toilet?",
-    "script": "Slide 1: Wash my cloth pad in a public toilet?\nNo. Change it, fold it and take it home.\n\nSlide 2: Change into a fresh pad\nUnfasten your used pad and replace it with a clean one. Keep the fresh spare in a separate clean pouch or compartment.\n\nSlide 3: Fold the used pad inward\nFold the soiled side inward and secure the snaps. The used pad stays separate from your clean spare.\n\nSlide 4: Store it for the journey home\nPut it in a waterproof wet bag or leak-resistant pouch. Empty the bag when you get home and follow your supplied washing instructions.\n\nSlide 5: Change. Fold. Store. Wash later.\nSave this for your next day out. Share it with a friend who has the same question.",
-    "cta": "save",
-    "stylePair": "clear",
-    "defaultSize": "portrait",
-    "footerLine": ""
-  },
-  {
-    "id": "wp-library-wash",
-    "ideaId": 2003,
-    "librarySection": "start",
-    "priority": 3,
-    "format": "Carousel",
-    "title": "How do you wash cloth pads?",
-    "hook": "How do you wash cloth pads?",
-    "slides": [
-      {
-        "title": "Washing cloth pads: where do I start?",
-        "body": "Rinse. Wash. Dry completely."
-      },
-      {
-        "title": "Start with a cool rinse",
-        "body": "Cool water helps with rinsing blood from the fabric. Follow the care instructions supplied with your pad."
-      },
-      {
-        "title": "Wash thoroughly",
-        "body": "Use the detergent and washing method recommended in your care instructions. Rinsing alone is not the full washing routine for a used pad."
-      },
-      {
-        "title": "Dry completely",
-        "body": "Follow your pad instructions for drying. In humid weather, allow enough time and airflow before putting clean pads away."
-      },
-      {
-        "title": "Save your wash-day reminder",
-        "body": "Rinse, wash and dry completely. Keep your Wonder Pads care instructions handy, and ask @ecoclothpad if you are unsure."
-      }
-    ],
-    "caption": "How do you wash cloth pads?\n\nRinsing is the first step, not the whole routine. Follow the care instructions supplied with your Wonder Pads for washing and drying, and put clean pads away only once they are completely dry.\n\nA breezy drying space can be helpful in humid weather. There is no need to invent a complicated routine or use a method your care card does not recommend.\n\nSave this as a reminder and message @ecoclothpad with your care questions.",
-    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PeriodCare #Ecoclothpad",
-    "notes": "Use the current Wonder Pads care card when adding demonstrations. Do not infer tumble-dryer suitability, water temperature for the main wash, bleach use or a drying-time guarantee.",
-    "confirmation": "",
-    "imageText": "How do you wash cloth pads?",
-    "script": "Slide 1: Washing cloth pads: where do I start?\nRinse. Wash. Dry completely.\n\nSlide 2: Start with a cool rinse\nCool water helps with rinsing blood from the fabric. Follow the care instructions supplied with your pad.\n\nSlide 3: Wash thoroughly\nUse the detergent and washing method recommended in your care instructions. Rinsing alone is not the full washing routine for a used pad.\n\nSlide 4: Dry completely\nFollow your pad instructions for drying. In humid weather, allow enough time and airflow before putting clean pads away.\n\nSlide 5: Save your wash-day reminder\nRinse, wash and dry completely. Keep your Wonder Pads care instructions handy, and ask @ecoclothpad if you are unsure.",
-    "cta": "save",
-    "stylePair": "gentle",
-    "defaultSize": "portrait",
-    "footerLine": ""
-  },
-  {
-    "id": "wp-library-leaks",
-    "ideaId": 2004,
-    "librarySection": "care",
-    "priority": 4,
-    "format": "Carousel",
-    "title": "Can cloth pads leak? Here is what matters.",
-    "hook": "Can cloth pads leak? Here is what matters.",
-    "slides": [
-      {
-        "title": "But will cloth pads leak?",
-        "body": "They can. Just as disposable pads can. Here is what to check."
-      },
-      {
-        "title": "Match absorbency to your flow",
-        "body": "A light liner is not designed for a heavy-flow day. Choose absorbency suited to your flow, rather than relying on a pretty print or extra length."
-      },
-      {
-        "title": "Check coverage and fit",
-        "body": "A pad that is too short, poorly positioned or shifting may not catch your flow where you need it. Length, shape and fit matter too."
-      },
-      {
-        "title": "Change before it is saturated",
-        "body": "Every pad has a limit. Change regularly, and sooner when your flow needs it. Notice where and when a leak happens so you can adjust one thing at a time."
-      },
-      {
-        "title": "Save your leak checklist",
-        "body": "Check absorbency, coverage, fit and timing. Message @ecoclothpad for help choosing your next pad."
-      }
-    ],
-    "caption": "Can cloth pads leak? Yes, and so can disposable pads.\n\nAbsorbency, coverage, fit and changing frequency all matter. A longer pad is not automatically a more absorbent pad, and a liner is not a heavy-flow pad.\n\nIf something leaks, notice where and when it happens. Adjusting one thing at a time can help you work out what suits you.\n\nSave this checklist, or message @ecoclothpad for help choosing.",
-    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PeriodCare #Ecoclothpad",
-    "notes": "Shorter alternative to the older eight-slide leak guide. No leakproof guarantee.",
-    "confirmation": "",
-    "imageText": "Can cloth pads leak? Here is what matters.",
-    "script": "Slide 1: But will cloth pads leak?\nThey can. Just as disposable pads can. Here is what to check.\n\nSlide 2: Match absorbency to your flow\nA light liner is not designed for a heavy-flow day. Choose absorbency suited to your flow, rather than relying on a pretty print or extra length.\n\nSlide 3: Check coverage and fit\nA pad that is too short, poorly positioned or shifting may not catch your flow where you need it. Length, shape and fit matter too.\n\nSlide 4: Change before it is saturated\nEvery pad has a limit. Change regularly, and sooner when your flow needs it. Notice where and when a leak happens so you can adjust one thing at a time.\n\nSlide 5: Save your leak checklist\nCheck absorbency, coverage, fit and timing. Message @ecoclothpad for help choosing your next pad.",
-    "cta": "save",
-    "stylePair": "informative",
-    "defaultSize": "portrait",
-    "footerLine": ""
-  },
-  {
     "id": "wp-library-sizes",
     "ideaId": 2005,
     "librarySection": "fit",
@@ -2901,6 +2778,807 @@
     "script": "Fewer may be enough.\nLet usefulness lead the way.",
     "cta": "save",
     "stylePair": "handmade",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-01",
+    "ideaId": 9001,
+    "librarySection": "brand",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "How it started. How it's going.",
+    "hook": "How it started. How it's going.",
+    "slides": [
+      {
+        "title": "How it started. How it's going.",
+        "body": ""
+      },
+      {
+        "title": "How it started",
+        "body": "A needle, a thread and my daughter's old cotton frocks. My first cloth pads were wonky, and I made them with what I had at home."
+      },
+      {
+        "title": "Then I taught myself to sew",
+        "body": "I learned the sewing machine the slow way, one seam at a time. I'm still learning."
+      },
+      {
+        "title": "About ten years later",
+        "body": "Every Wonder Pad is now cut, layered, stitched, checked and packed by me, made to suit the person it's for."
+      },
+      {
+        "title": "Still handmade",
+        "body": "The seams are neater now. The care behind each pad is the same."
+      },
+      {
+        "title": "What did you start with?",
+        "body": "Tell me about your first attempt at making something. I'd love to hear it. @ecoclothpad"
+      }
+    ],
+    "caption": "How it started: a needle, a thread and my daughter's old cotton frocks.\n\nHow it's going: about ten years of learning, a sewing machine I mostly get along with, and custom pads made by hand in Singapore.\n\nWhat was your first attempt at making something? Tell me in the comments.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #MakerStory #HandmadeInSingapore #SmallBusinessSG",
+    "notes": "These details come from you: first pads from your daughter's old cotton frocks, started with needle and thread, then taught yourself the machine, about ten years. Please confirm 'wonky' is how you'd describe your first pad. Best image: a photo of an early pad next to a recent finished one, or the Year 1 / Year 10 cartoon.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: How it started. How it's going.\nSlide 2: How it started — A needle, a thread and my daughter's old cotton frocks. My first cloth pads were wonky, and I made them with what I had at home.\nSlide 3: Then I taught myself to sew — I learned the sewing machine the slow way, one seam at a time. I'm still learning.\nSlide 4: About ten years later — Every Wonder Pad is now cut, layered, stitched, checked and packed by me, made to suit the person it's for.\nSlide 5: Still handmade — The seams are neater now. The care behind each pad is the same.\nSlide 6: What did you start with? — Tell me about your first attempt at making something. I'd love to hear it. @ecoclothpad",
+    "cta": "share",
+    "stylePair": "handmade",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-02",
+    "ideaId": 9002,
+    "librarySection": "brand",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Topper, core, backing: what each layer of a pad does.",
+    "hook": "Topper, core, backing: what each layer of a pad does.",
+    "slides": [
+      {
+        "title": "Topper, core, backing: what each layer of a pad does.",
+        "body": ""
+      },
+      {
+        "title": "Topper",
+        "body": "The fabric that sits against your skin. It's the layer you see and feel first, so I give it a lot of thought."
+      },
+      {
+        "title": "Core",
+        "body": "The absorbent middle. It decides how much a pad can hold, so it's what changes between a light pad and an overnight one."
+      },
+      {
+        "title": "Backing",
+        "body": "The layer on the underside that works with the core to help protect your clothes."
+      },
+      {
+        "title": "Put together",
+        "body": "How the layers are built changes how a pad feels, washes and dries. That's why AIO and exposed-core pads aren't quite the same."
+      },
+      {
+        "title": "Curious about a particular pad?",
+        "body": "Message @ecoclothpad and I'll explain how it's made."
+      }
+    ],
+    "caption": "Topper, core, backing: what each layer of a pad does.\n\nThe names sound technical, but each layer has one job. Save this, and message me if you'd like to know how a particular pad is built.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadConstruction #HowItsMade #HandmadeInSingapore",
+    "notes": "IMPORTANT: confirm the layer names and what each does match how YOU make your pads, especially the backing slide. Change slide 3 if you build them differently.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Topper, core, backing: what each layer of a pad does.\nSlide 2: Topper — The fabric that sits against your skin. It's the layer you see and feel first, so I give it a lot of thought.\nSlide 3: Core — The absorbent middle. It decides how much a pad can hold, so it's what changes between a light pad and an overnight one.\nSlide 4: Backing — The layer on the underside that works with the core to help protect your clothes.\nSlide 5: Put together — How the layers are built changes how a pad feels, washes and dries. That's why AIO and exposed-core pads aren't quite the same.\nSlide 6: Curious about a particular pad? — Message @ecoclothpad and I'll explain how it's made.",
+    "cta": "save",
+    "stylePair": "informative",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-03",
+    "ideaId": 9003,
+    "librarySection": "care",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Stains happen. Here's a calm, cold-water routine.",
+    "hook": "Stains happen. Here's a calm, cold-water routine.",
+    "slides": [
+      {
+        "title": "Stains happen. Here's a calm, cold-water routine.",
+        "body": ""
+      },
+      {
+        "title": "First, no panic",
+        "body": "A little staining over time is part of life with reusable pads, especially on lighter fabrics."
+      },
+      {
+        "title": "Rinse in cold water",
+        "body": "As soon as you can, rinse until the water runs mostly clear. Warm or hot water can set stains in."
+      },
+      {
+        "title": "Then wash as instructed",
+        "body": "Follow the care instructions that came with your pad."
+      },
+      {
+        "title": "Dry completely",
+        "body": "Fresh air and a breeze help. Make sure the pad is fully dry before you store it."
+      },
+      {
+        "title": "Prints are forgiving",
+        "body": "A busier print can make light staining less noticeable than a pale solid fabric."
+      },
+      {
+        "title": "Stuck on a stain?",
+        "body": "Message @ecoclothpad with what you're seeing and I'll help."
+      }
+    ],
+    "caption": "Stains happen. Here's a calm, cold-water routine.\n\nRinse soon in cold water, wash as instructed, dry completely. That's the whole idea.\n\nSave this for wash day, and message me if something isn't behaving.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadCare #WashDay #HowToWashClothPads",
+    "notes": "Keeps to the same care guidance as your other posts. Please add anything specific to your pads. Do not promise that a stain will come out.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Stains happen. Here's a calm, cold-water routine.\nSlide 2: First, no panic — A little staining over time is part of life with reusable pads, especially on lighter fabrics.\nSlide 3: Rinse in cold water — As soon as you can, rinse until the water runs mostly clear. Warm or hot water can set stains in.\nSlide 4: Then wash as instructed — Follow the care instructions that came with your pad.\nSlide 5: Dry completely — Fresh air and a breeze help. Make sure the pad is fully dry before you store it.\nSlide 6: Prints are forgiving — A busier print can make light staining less noticeable than a pale solid fabric.\nSlide 7: Stuck on a stain? — Message @ecoclothpad with what you're seeing and I'll help.",
+    "cta": "save",
+    "stylePair": "gentle",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-04",
+    "ideaId": 9004,
+    "librarySection": "care",
+    "priority": 99,
+    "format": "Static post",
+    "title": "Two places: one for clean pads, one for used pads.",
+    "hook": "Two places: one for clean pads, one for used pads.",
+    "slides": [],
+    "caption": "A small habit that makes cloth pads easier: give them two homes.\n\nClean, fully dry pads go somewhere breathable and dry, like a drawer or a fabric pouch. Used pads wait in an airy spot, such as an open container or a wet bag you empty often, until wash day.\n\nWhere do you keep yours? Share your best storage idea in the comments.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadCare #StorageIdeas #MakerLife",
+    "notes": "Use a photo of your own storage, or a simple flat lay of a folded pad and a pouch.",
+    "confirmation": "",
+    "imageText": "Two homes for your pads. / Clean and dry here. Used and rinsed there.",
+    "script": "Image text: Two homes for your pads. / Clean and dry here. Used and rinsed there.",
+    "cta": "share",
+    "stylePair": "clear",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-05",
+    "ideaId": 9005,
+    "librarySection": "orders",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Five questions I ask before I make your custom pad.",
+    "hook": "Five questions I ask before I make your custom pad.",
+    "slides": [
+      {
+        "title": "Five questions I ask before I make your custom pad.",
+        "body": ""
+      },
+      {
+        "title": "How heavy is your flow?",
+        "body": "It helps me suggest the right absorbency, and it can change from day to day."
+      },
+      {
+        "title": "Where does it usually leak?",
+        "body": "Front, back or through the middle? Each one points to something different to change."
+      },
+      {
+        "title": "What length feels right?",
+        "body": "Length is coverage. I'll talk it through with you."
+      },
+      {
+        "title": "Which fabric do you love?",
+        "body": "Printed cotton or organic solid cotton. Pick the one you'd enjoy reaching for."
+      },
+      {
+        "title": "Anything else I should know?",
+        "body": "A shape, a fit or a detail you've always wished for. Tell me."
+      },
+      {
+        "title": "Ready to start yours?",
+        "body": "Message @ecoclothpad and we'll go through them together."
+      }
+    ],
+    "caption": "Five questions I ask before I make your custom pad.\n\nThere are no wrong answers. Your answers just help me make something that suits you.\n\nWant to start yours? Message @ecoclothpad.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #CustomPads #HowItsMade #HandmadeSG",
+    "notes": "Please check these five questions match what you actually ask when you take a custom order, and edit any that don't.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Five questions I ask before I make your custom pad.\nSlide 2: How heavy is your flow? — It helps me suggest the right absorbency, and it can change from day to day.\nSlide 3: Where does it usually leak? — Front, back or through the middle? Each one points to something different to change.\nSlide 4: What length feels right? — Length is coverage. I'll talk it through with you.\nSlide 5: Which fabric do you love? — Printed cotton or organic solid cotton. Pick the one you'd enjoy reaching for.\nSlide 6: Anything else I should know? — A shape, a fit or a detail you've always wished for. Tell me.\nSlide 7: Ready to start yours? — Message @ecoclothpad and we'll go through them together.",
+    "cta": "message",
+    "stylePair": "handmade",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-06",
+    "ideaId": 9006,
+    "librarySection": "brand",
+    "priority": 99,
+    "format": "Static post",
+    "title": "Meet the team. (It is all the same person.)",
+    "hook": "Meet the team. (It is all the same person.)",
+    "slides": [],
+    "caption": "Production is stitching. Marketing keeps interrupting. Customer Service is answering messages. Shipping is wrapping parcels. Accounting is hiding under a pile of receipts. The CEO is making tea.\n\nThey are all the same person.\n\nWhich department are you in your day job?",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #SoloMaker #WomanOwned #MakerLife #SmallBusinessSG",
+    "notes": "Use the 'One-woman company' cartoon from the Cartoon Prompts document. Keep all text in the image in English.",
+    "confirmation": "",
+    "imageText": "Meet the team. / (It is all the same person.)",
+    "script": "Image text: Meet the team. / (It is all the same person.)",
+    "cta": "share",
+    "stylePair": "playful",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-07",
+    "ideaId": 9007,
+    "librarySection": "start",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Myth: cloth pads are bulky.",
+    "hook": "Myth: cloth pads are bulky.",
+    "slides": [
+      {
+        "title": "Myth: cloth pads are bulky.",
+        "body": ""
+      },
+      {
+        "title": "The myth",
+        "body": "Cloth pads are thick, bulky and obvious."
+      },
+      {
+        "title": "What's true",
+        "body": "Thickness depends on the absorbency you choose. A light pad or liner can be slim. An overnight pad is thicker because it holds more."
+      },
+      {
+        "title": "The same goes for disposables",
+        "body": "A pad that holds more is usually thicker, whatever it's made of."
+      },
+      {
+        "title": "Shape matters too",
+        "body": "A pad that fits your body and your underwear sits flatter and feels less noticeable."
+      },
+      {
+        "title": "Try one",
+        "body": "Start with a light day at home and see how it feels."
+      },
+      {
+        "title": "Want a slimmer option?",
+        "body": "Message @ecoclothpad and I'll help you choose."
+      }
+    ],
+    "caption": "Myth: cloth pads are bulky.\n\nThe truth is that thickness depends on how much a pad is built to hold. A light pad can be slim. An overnight pad is thicker, as it is with disposables.\n\nWant help finding the slimmest option for your flow? Message me.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #MythBusting #ClothPadFAQ",
+    "notes": "Please check this matches how your light and overnight pads actually compare in thickness, and add real examples if you like.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Myth: cloth pads are bulky.\nSlide 2: The myth — Cloth pads are thick, bulky and obvious.\nSlide 3: What's true — Thickness depends on the absorbency you choose. A light pad or liner can be slim. An overnight pad is thicker because it holds more.\nSlide 4: The same goes for disposables — A pad that holds more is usually thicker, whatever it's made of.\nSlide 5: Shape matters too — A pad that fits your body and your underwear sits flatter and feels less noticeable.\nSlide 6: Try one — Start with a light day at home and see how it feels.\nSlide 7: Want a slimmer option? — Message @ecoclothpad and I'll help you choose.",
+    "cta": "message",
+    "stylePair": "clear",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-08",
+    "ideaId": 9008,
+    "librarySection": "fit",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Printed or solid? A quick way to choose your topper.",
+    "hook": "Printed or solid? A quick way to choose your topper.",
+    "slides": [
+      {
+        "title": "Printed or solid? A quick way to choose your topper.",
+        "body": ""
+      },
+      {
+        "title": "Love a pattern?",
+        "body": "Printed cotton. Pick a print that makes you smile."
+      },
+      {
+        "title": "Prefer calm and simple?",
+        "body": "Organic solid cotton. Clean, plain and easy to match with anything."
+      },
+      {
+        "title": "Worried about stains?",
+        "body": "A busier print can make light staining less noticeable than a pale solid."
+      },
+      {
+        "title": "Can't decide?",
+        "body": "Choose one of each, use them for a cycle and see which one you reach for."
+      },
+      {
+        "title": "Need help choosing?",
+        "body": "Send me a colour or a mood and I'll suggest options. @ecoclothpad"
+      }
+    ],
+    "caption": "Printed or solid? A quick way to choose your topper.\n\nThere's no wrong answer. Pick what you'd enjoy reaching for.\n\nSend me a colour or a mood, and I'll suggest a few options.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #FabricLove #ChooseYourPad #PrintedCotton",
+    "notes": "Matches the topper options in your other posts (printed cotton and organic solid cotton). Add photos of your real fabrics for the cover.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Printed or solid? A quick way to choose your topper.\nSlide 2: Love a pattern? — Printed cotton. Pick a print that makes you smile.\nSlide 3: Prefer calm and simple? — Organic solid cotton. Clean, plain and easy to match with anything.\nSlide 4: Worried about stains? — A busier print can make light staining less noticeable than a pale solid.\nSlide 5: Can't decide? — Choose one of each, use them for a cycle and see which one you reach for.\nSlide 6: Need help choosing? — Send me a colour or a mood and I'll suggest options. @ecoclothpad",
+    "cta": "message",
+    "stylePair": "colourful",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-09",
+    "ideaId": 9009,
+    "librarySection": "brand",
+    "priority": 99,
+    "format": "Static post",
+    "title": "Which sewing tool are you today?",
+    "hook": "Which sewing tool are you today?",
+    "slides": [],
+    "caption": "Scissors: sharp and in charge.\nSeam ripper: quietly fixing everyone's mistakes.\nMeasuring tape: nervous about every number.\nSewing machine: dramatic, but gets there.\nPins: small and everywhere.\n\nTell me which one you are today. Mine changes by the hour.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #SewingHumour #MakerLife #HandmadeInSingapore",
+    "notes": "Pair with the 'Meet the team' cartoon characters from the Cartoon Prompts document. Keep all text in English.",
+    "confirmation": "",
+    "imageText": "Which sewing tool are you today?",
+    "script": "Image text: Which sewing tool are you today?",
+    "cta": "share",
+    "stylePair": "playful",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-fresh-10",
+    "ideaId": 9010,
+    "librarySection": "orders",
+    "priority": 99,
+    "format": "Static post",
+    "title": "If your pad could be made exactly your way, what would you ask for first?",
+    "hook": "If your pad could be made exactly your way, what would you ask for first?",
+    "slides": [],
+    "caption": "Longer at the back? A softer fabric? A print that makes you smile?\n\nIf your pad could be made exactly your way, what would you ask for first? Tell me in the comments. I read every one, and it helps me understand what people are really looking for.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #CustomPads #HandmadeSG",
+    "notes": "An engagement post. Use a simple photo of fabrics laid out, or a plain colour background.",
+    "confirmation": "",
+    "imageText": "Made exactly your way. / What would you ask for first?",
+    "script": "Image text: Made exactly your way. / What would you ask for first?",
+    "cta": "share",
+    "stylePair": "gentle",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-01",
+    "ideaId": 9101,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Do cloth pads need a plastic layer to stop leaks?",
+    "hook": "Do cloth pads need a plastic layer to stop leaks?",
+    "slides": [
+      {
+        "title": "Do cloth pads need a plastic layer to stop leaks?",
+        "body": ""
+      },
+      {
+        "title": "Short answer: not always.",
+        "body": "It depends on how the pad is built and what you need from it."
+      },
+      {
+        "title": "Some pads have a waterproof backing.",
+        "body": "A thin laminated layer on the underside adds a barrier. Many people like it for nights and long days out."
+      },
+      {
+        "title": "Some rely on thick absorbent layers.",
+        "body": "With no waterproof layer, a pad can feel more breathable, but you may need to change a little sooner and watch your flow more closely."
+      },
+      {
+        "title": "Backings can wear over time.",
+        "body": "Years of washing, or the wrong wash or dry settings, can gradually reduce a waterproof layer. It's worth checking an older pad now and then."
+      },
+      {
+        "title": "So which is for you?",
+        "body": "Think about when you'll wear it. Heavy days, nights and long outings often suit extra protection. Lighter everyday days may not need it."
+      },
+      {
+        "title": "Not sure what your pad has?",
+        "body": "Ask your maker how it's built. If it's one of mine, message @ecoclothpad and I'll tell you."
+      }
+    ],
+    "caption": "Do cloth pads need a plastic layer to stop leaks?\n\nNot always. Some pads have a waterproof backing, some rely on thick absorbent layers, and each has trade-offs. Save this, and message me if you want to know how a particular pad is built.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadConstruction #ClothPadFAQ",
+    "notes": "IMPORTANT: tell people exactly how YOUR pads are built (waterproof backing or not, and which layers) on the last slide or in the caption before posting. This post is written in general terms because I can't see how your pads are made.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Do cloth pads need a plastic layer to stop leaks?\nSlide 2: Short answer: not always. — It depends on how the pad is built and what you need from it.\nSlide 3: Some pads have a waterproof backing. — A thin laminated layer on the underside adds a barrier. Many people like it for nights and long days out.\nSlide 4: Some rely on thick absorbent layers. — With no waterproof layer, a pad can feel more breathable, but you may need to change a little sooner and watch your flow more closely.\nSlide 5: Backings can wear over time. — Years of washing, or the wrong wash or dry settings, can gradually reduce a waterproof layer. It's worth checking an older pad now and then.\nSlide 6: So which is for you? — Think about when you'll wear it. Heavy days, nights and long outings often suit extra protection. Lighter everyday days may not need it.\nSlide 7: Not sure what your pad has? — Ask your maker how it's built. If it's one of mine, message @ecoclothpad and I'll tell you.",
+    "cta": "save",
+    "stylePair": "informative",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-02",
+    "ideaId": 9102,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "My pads never smell fresh and still feel soapy. What's going on?",
+    "hook": "My pads never smell fresh and still feel soapy. What's going on?",
+    "slides": [
+      {
+        "title": "My pads never smell fresh and still feel soapy. What's going on?",
+        "body": ""
+      },
+      {
+        "title": "First, it's usually fixable.",
+        "body": "Pads that never smell fresh or feel soapy are most often a washing or drying issue, not a problem with the pad."
+      },
+      {
+        "title": "Too much detergent.",
+        "body": "Extra soap can stay in thick cotton and leave pads feeling soapy or irritating. Use a little less and add an extra rinse."
+      },
+      {
+        "title": "A machine that's too full.",
+        "body": "Pads need room to move and rinse. Give them space instead of packing the drum."
+      },
+      {
+        "title": "Not fully dry.",
+        "body": "A pad that feels dry on top can still be damp inside. Give it extra time with good airflow, such as a breezy spot or a fan."
+      },
+      {
+        "title": "Skip the fabric softener.",
+        "body": "It can coat the fibres and make pads less absorbent."
+      },
+      {
+        "title": "Still not right?",
+        "body": "Check your pad's care instructions, or message @ecoclothpad with what you're noticing."
+      }
+    ],
+    "caption": "My pads never smell fresh and still feel soapy. What's going on?\n\nMost of the time it's one of four things: too much detergent, a full machine, pads that aren't completely dry, or fabric softener. Try one change at a time.\n\nSave this for wash day, and message me if it still isn't right.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadCare #WashDay #Troubleshooting",
+    "notes": "Check these tips against the care instructions you give with your pads, especially the detergent and extra-rinse advice.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: My pads never smell fresh and still feel soapy. What's going on?\nSlide 2: First, it's usually fixable. — Pads that never smell fresh or feel soapy are most often a washing or drying issue, not a problem with the pad.\nSlide 3: Too much detergent. — Extra soap can stay in thick cotton and leave pads feeling soapy or irritating. Use a little less and add an extra rinse.\nSlide 4: A machine that's too full. — Pads need room to move and rinse. Give them space instead of packing the drum.\nSlide 5: Not fully dry. — A pad that feels dry on top can still be damp inside. Give it extra time with good airflow, such as a breezy spot or a fan.\nSlide 6: Skip the fabric softener. — It can coat the fibres and make pads less absorbent.\nSlide 7: Still not right? — Check your pad's care instructions, or message @ecoclothpad with what you're noticing.",
+    "cta": "save",
+    "stylePair": "gentle",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-03",
+    "ideaId": 9103,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Static post",
+    "title": "A stain is not the same as dirty.",
+    "hook": "A stain is not the same as dirty.",
+    "slides": [],
+    "caption": "A little colour left in the fabric does not mean a pad isn't clean.\n\nBlood can leave a light mark on cotton even after a good wash, especially on lighter fabrics. What matters is that the pad is rinsed, washed as instructed and dried completely. If it smells fresh and feels clean, it's clean.\n\nDo stains worry you? Tell me what bothers you most.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #StainsHappen #PadCare",
+    "notes": "Don't promise that stains will come out. A busy print or darker fabric is a helpful tip you can add if it's true for your own pads.",
+    "confirmation": "",
+    "imageText": "A stain is not dirt. / Clean and lightly stained can be the same pad.",
+    "script": "Image text: A stain is not dirt. / Clean and lightly stained can be the same pad.",
+    "cta": "share",
+    "stylePair": "clear",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-04",
+    "ideaId": 9104,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Soak or no soak? An honest answer.",
+    "hook": "Soak or no soak? An honest answer.",
+    "slides": [
+      {
+        "title": "Soak or no soak? An honest answer.",
+        "body": ""
+      },
+      {
+        "title": "A quick cold rinse is enough for most.",
+        "body": "Rinsing soon after use removes most of the blood and helps prevent staining."
+      },
+      {
+        "title": "Soaking is optional.",
+        "body": "Some people like a short cold soak to loosen stains. It isn't needed to get a pad clean."
+      },
+      {
+        "title": "If you soak, keep it short.",
+        "body": "Don't leave pads sitting in water for days. Damp, still water can lead to a musty smell or mould."
+      },
+      {
+        "title": "Then wash as instructed.",
+        "body": "Follow the care instructions that came with your pad, and dry it completely."
+      },
+      {
+        "title": "Find what works for you.",
+        "body": "Everyone ends up with a routine that suits their home. There isn't one perfect way."
+      },
+      {
+        "title": "Questions about your routine?",
+        "body": "Message @ecoclothpad and I'll help."
+      }
+    ],
+    "caption": "Soak or no soak? An honest answer.\n\nA cold rinse is enough for most pads. Soaking is optional, and if you do it, keep it short. Then wash as instructed and dry completely.\n\nWhat does your routine look like? I'd love to hear.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadCare #WashDay",
+    "notes": "Make sure this matches the care instructions you give with your pads.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Soak or no soak? An honest answer.\nSlide 2: A quick cold rinse is enough for most. — Rinsing soon after use removes most of the blood and helps prevent staining.\nSlide 3: Soaking is optional. — Some people like a short cold soak to loosen stains. It isn't needed to get a pad clean.\nSlide 4: If you soak, keep it short. — Don't leave pads sitting in water for days. Damp, still water can lead to a musty smell or mould.\nSlide 5: Then wash as instructed. — Follow the care instructions that came with your pad, and dry it completely.\nSlide 6: Find what works for you. — Everyone ends up with a routine that suits their home. There isn't one perfect way.\nSlide 7: Questions about your routine? — Message @ecoclothpad and I'll help.",
+    "cta": "save",
+    "stylePair": "gentle",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-05",
+    "ideaId": 9105,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Static post",
+    "title": "Do I wash a new cloth pad before I use it?",
+    "hook": "Do I wash a new cloth pad before I use it?",
+    "slides": [],
+    "caption": "Yes. Wash a new cloth pad once, following its care instructions, before you wear it for the first time.\n\nI wash all my topper fabrics at least once, with water only, before I sew them into pads. A wash at home is a good fresh start for the finished pad.\n\nNot sure how? Message @ecoclothpad.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #NewToClothPads #PadCare",
+    "notes": "Please check this matches the first-wash instruction you actually give with your pads. The water-only topper wash comes from your earlier confirmed post.",
+    "confirmation": "",
+    "imageText": "New pad? / Wash it once before the first wear.",
+    "script": "Image text: New pad? / Wash it once before the first wear.",
+    "cta": "save",
+    "stylePair": "informative",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-06",
+    "ideaId": 9106,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Can I swim or work out in a cloth pad?",
+    "hook": "Can I swim or work out in a cloth pad?",
+    "slides": [
+      {
+        "title": "Can I swim or work out in a cloth pad?",
+        "body": ""
+      },
+      {
+        "title": "Swimming: not with a pad.",
+        "body": "A pad isn't made to be worn in water. Many people use a cup or a tampon for swimming instead."
+      },
+      {
+        "title": "Gentle exercise: often fine.",
+        "body": "Walking, yoga and light workouts feel comfortable for many people in a snug, well-fitted pad."
+      },
+      {
+        "title": "High-impact days: check the fit.",
+        "body": "A pad that shifts or bunches can be distracting. Snug underwear, snapped wings and the right length help."
+      },
+      {
+        "title": "Plan ahead.",
+        "body": "For a busy sport day, wear what you trust most, or keep a backup with you."
+      },
+      {
+        "title": "Want help with fit?",
+        "body": "Message @ecoclothpad and I'll help you choose a length and shape."
+      }
+    ],
+    "caption": "Can I swim or work out in a cloth pad?\n\nFor swimming, a pad isn't the right choice. For gentle exercise it's often fine with a good fit. Save this, and tell me which sport you're thinking about.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #ActiveLife #ClothPadFAQ",
+    "notes": "Written in general terms. Add anything you've heard from customers who exercise in your pads.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Can I swim or work out in a cloth pad?\nSlide 2: Swimming: not with a pad. — A pad isn't made to be worn in water. Many people use a cup or a tampon for swimming instead.\nSlide 3: Gentle exercise: often fine. — Walking, yoga and light workouts feel comfortable for many people in a snug, well-fitted pad.\nSlide 4: High-impact days: check the fit. — A pad that shifts or bunches can be distracting. Snug underwear, snapped wings and the right length help.\nSlide 5: Plan ahead. — For a busy sport day, wear what you trust most, or keep a backup with you.\nSlide 6: Want help with fit? — Message @ecoclothpad and I'll help you choose a length and shape.",
+    "cta": "message",
+    "stylePair": "clear",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-07",
+    "ideaId": 9107,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Five things not to do when washing your cloth pads.",
+    "hook": "Five things not to do when washing your cloth pads.",
+    "slides": [
+      {
+        "title": "Five things not to do when washing your cloth pads.",
+        "body": ""
+      },
+      {
+        "title": "Skip fabric softener.",
+        "body": "It can coat the fibres and make pads less absorbent over time."
+      },
+      {
+        "title": "Avoid hot water at first.",
+        "body": "Heat can set blood stains in. Start with a cold rinse."
+      },
+      {
+        "title": "Don't use bleach or harsh antiseptics.",
+        "body": "They can be rough on cotton and elastic, and may shorten a pad's life. Follow your care instructions."
+      },
+      {
+        "title": "Don't scrub or brush hard.",
+        "body": "Rough scrubbing wears the fabric. A gentle hand rub is enough."
+      },
+      {
+        "title": "Don't store them damp.",
+        "body": "Let pads dry completely before putting them away."
+      },
+      {
+        "title": "A care question?",
+        "body": "Message @ecoclothpad. I'm happy to help."
+      }
+    ],
+    "caption": "Five things not to do when washing your cloth pads.\n\nSkip the softener, start cold, avoid bleach and harsh antiseptics, don't scrub hard, and never store damp.\n\nSave this for wash day.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PadCare #WashDay #HowToWashClothPads",
+    "notes": "IMPORTANT: check each point against YOUR care instructions, especially bleach, hot water and tumble drying, and change any that differ.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Five things not to do when washing your cloth pads.\nSlide 2: Skip fabric softener. — It can coat the fibres and make pads less absorbent over time.\nSlide 3: Avoid hot water at first. — Heat can set blood stains in. Start with a cold rinse.\nSlide 4: Don't use bleach or harsh antiseptics. — They can be rough on cotton and elastic, and may shorten a pad's life. Follow your care instructions.\nSlide 5: Don't scrub or brush hard. — Rough scrubbing wears the fabric. A gentle hand rub is enough.\nSlide 6: Don't store them damp. — Let pads dry completely before putting them away.\nSlide 7: A care question? — Message @ecoclothpad. I'm happy to help.",
+    "cta": "save",
+    "stylePair": "informative",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-08",
+    "ideaId": 9108,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Static post",
+    "title": "Can cloth pads be used for light bladder leaks?",
+    "hook": "Can cloth pads be used for light bladder leaks?",
+    "slides": [],
+    "caption": "Some people do use pads and liners for light leaks, and cotton can feel soft and breathable. But my pads are made for periods, and I can't promise how they'll work for bladder leaks. Wetness from urine also needs a different wash routine.\n\nIf leaks are new or happen often, it's a good idea to talk to a doctor.\n\nIf you'd like to talk through what might suit you, message @ecoclothpad.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #ClothPadFAQ #HonestAnswers",
+    "notes": "Optional. Only post this if you are comfortable answering the question. It is kept cautious on purpose. Do not make health claims.",
+    "confirmation": "",
+    "imageText": "Light bladder leaks? / Ask first, then choose what feels right.",
+    "script": "Image text: Light bladder leaks? / Ask first, then choose what feels right.",
+    "cta": "message",
+    "stylePair": "gentle",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-09",
+    "ideaId": 9109,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Cloth pads or a menstrual cup: which is better?",
+    "hook": "Cloth pads or a menstrual cup: which is better?",
+    "slides": [
+      {
+        "title": "Cloth pads or a menstrual cup: which is better?",
+        "body": ""
+      },
+      {
+        "title": "Neither wins for everyone.",
+        "body": "They work in different ways and suit different days."
+      },
+      {
+        "title": "A cloth pad sits outside.",
+        "body": "Nothing to insert. It's easy to see when to change, and you choose the fabric and size."
+      },
+      {
+        "title": "A cup sits inside.",
+        "body": "It collects flow instead of absorbing it, and many people prefer it for swimming and sport."
+      },
+      {
+        "title": "Plenty of people use both.",
+        "body": "Pads at home, a cup for swimming or long days, or the other way round."
+      },
+      {
+        "title": "Choose by comfort.",
+        "body": "Start with what feels easiest. You can change your mind whenever you like."
+      },
+      {
+        "title": "Curious about pads?",
+        "body": "Message @ecoclothpad and I'll help you choose."
+      }
+    ],
+    "caption": "Cloth pads or a menstrual cup: which is better?\n\nNeither wins for everyone. Plenty of people use both. Choose by comfort, and change your mind whenever you like.\n\nWhich do you reach for? Tell me in the comments.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #PeriodCareChoices #ClothPadFAQ",
+    "notes": "A balanced comparison. Keep it friendly to cups, since many of your followers may use them.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Cloth pads or a menstrual cup: which is better?\nSlide 2: Neither wins for everyone. — They work in different ways and suit different days.\nSlide 3: A cloth pad sits outside. — Nothing to insert. It's easy to see when to change, and you choose the fabric and size.\nSlide 4: A cup sits inside. — It collects flow instead of absorbing it, and many people prefer it for swimming and sport.\nSlide 5: Plenty of people use both. — Pads at home, a cup for swimming or long days, or the other way round.\nSlide 6: Choose by comfort. — Start with what feels easiest. You can change your mind whenever you like.\nSlide 7: Curious about pads? — Message @ecoclothpad and I'll help you choose.",
+    "cta": "share",
+    "stylePair": "colourful",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-10",
+    "ideaId": 9110,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Static post",
+    "title": "What if I try cloth pads and don't like them?",
+    "hook": "What if I try cloth pads and don't like them?",
+    "slides": [],
+    "caption": "Then that's useful to know.\n\nMaybe the length wasn't right, or the fabric, or the absorbency. Try one or two before a full set, and keep a few disposables for days out while you decide.\n\nTell me what didn't work, and we can talk through what might. Not everyone ends up loving cloth, and that's okay.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #NewToClothPads #HonestAnswers",
+    "notes": "Add your own exchange or return policy here if you have one. I haven't stated any policy.",
+    "confirmation": "",
+    "imageText": "Not sure you'll like them? / Start with one or two.",
+    "script": "Image text: Not sure you'll like them? / Start with one or two.",
+    "cta": "message",
+    "stylePair": "handmade",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-11",
+    "ideaId": 9111,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Carousel",
+    "title": "Can I make my own cloth pads?",
+    "hook": "Can I make my own cloth pads?",
+    "slides": [
+      {
+        "title": "Can I make my own cloth pads?",
+        "body": ""
+      },
+      {
+        "title": "Yes, you can.",
+        "body": "I did. I started with a needle, thread and my daughter's old cotton frocks."
+      },
+      {
+        "title": "Use soft, absorbent cotton.",
+        "body": "Old cotton clothing or flannel is a good place to begin. The layers do the absorbing."
+      },
+      {
+        "title": "Wash the fabric first.",
+        "body": "Wash it before you cut and sew, so it's clean and ready to use."
+      },
+      {
+        "title": "Test at home first.",
+        "body": "Try your first pad on a light day at home before you rely on it."
+      },
+      {
+        "title": "Expect a learning curve.",
+        "body": "Mine were far from perfect at first. I taught myself the sewing machine later, and about ten years on I'm still learning."
+      },
+      {
+        "title": "Would you rather skip the sewing?",
+        "body": "Message @ecoclothpad for a custom pad made for you."
+      }
+    ],
+    "caption": "Can I make my own cloth pads?\n\nYes. That's how I started: a needle, thread and my daughter's old cotton frocks. Use soft cotton, wash it first, test at home, and be patient.\n\nIf you'd rather skip the sewing, message me.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #MakeYourOwn #HandmadeInSingapore #MakerStory",
+    "notes": "Story details are yours: needle and thread, your daughter's old cotton frocks, teaching yourself the machine, about ten years. The practical tips are general. Please make sure you're comfortable with them.",
+    "confirmation": "",
+    "imageText": "",
+    "script": "Slide 1: Can I make my own cloth pads?\nSlide 2: Yes, you can. — I did. I started with a needle, thread and my daughter's old cotton frocks.\nSlide 3: Use soft, absorbent cotton. — Old cotton clothing or flannel is a good place to begin. The layers do the absorbing.\nSlide 4: Wash the fabric first. — Wash it before you cut and sew, so it's clean and ready to use.\nSlide 5: Test at home first. — Try your first pad on a light day at home before you rely on it.\nSlide 6: Expect a learning curve. — Mine were far from perfect at first. I taught myself the sewing machine later, and about ten years on I'm still learning.\nSlide 7: Would you rather skip the sewing? — Message @ecoclothpad for a custom pad made for you.",
+    "cta": "message",
+    "stylePair": "handmade",
+    "defaultSize": "portrait",
+    "footerLine": ""
+  },
+  {
+    "id": "wp-ask-12",
+    "ideaId": 9112,
+    "librarySection": "questions",
+    "priority": 99,
+    "format": "Static post",
+    "title": "Do cloth pads shorten periods or ease cramps?",
+    "hook": "Do cloth pads shorten periods or ease cramps?",
+    "slides": [],
+    "caption": "People tell very different stories. Some say their periods feel lighter or more comfortable after switching, and others notice no change at all.\n\nI can't promise a shorter period or fewer cramps, and I'd be wary of anyone who does. What I can say is that many people find cotton soft and breathable.\n\nIf cramps or heavy bleeding worry you, it's worth talking to a doctor.",
+    "hashtags": "#WonderPadsSG #ClothPadsSingapore #ReusablePads #MythBusting #HonestAnswers",
+    "notes": "Keep this honest. Do not claim cloth pads change period length or cramps.",
+    "confirmation": "",
+    "imageText": "Do cloth pads shorten periods? / Honest answer: it varies.",
+    "script": "Image text: Do cloth pads shorten periods? / Honest answer: it varies.",
+    "cta": "share",
+    "stylePair": "clear",
     "defaultSize": "portrait",
     "footerLine": ""
   }

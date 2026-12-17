@@ -11,6 +11,7 @@ export const READY_CONTENT_SECTIONS: Array<{ id: string; label: string }> = [
   { id: 'start', label: 'Starting Cloth' },
   { id: 'fit', label: 'Fit & Flow' },
   { id: 'care', label: 'Washing & Care' },
+  { id: 'questions', label: 'Most Asked' },
   { id: 'small', label: 'Small Switches' },
   { id: 'orders', label: 'Custom Orders' },
   { id: 'events', label: 'Pop-Ups & Events' },
@@ -19,7 +20,7 @@ export const READY_CONTENT_SECTIONS: Array<{ id: string; label: string }> = [
 ];
 
 export const SG_CALENDAR_PARTS: Array<{ id: string; label: string }> = [
-  { id: 'all', label: 'All (66)' },
+  { id: 'all', label: `All (${SG_CALENDAR_POSTS.length})` },
   { id: 'Month 2: Singapore-Flavoured Calendar', label: 'SG 30-Day Calendar' },
   { id: 'Month 1', label: 'Month 1 Foundation' },
   { id: 'Bonus: Customer-Story Inspired Posts', label: 'Customer Stories' }
